@@ -1,380 +1,208 @@
 Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4461.1796376911608144198
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4711.1796377515295358498
  for <meta-ti@lists.yoctoproject.org>;
- Fri, 04 Dec 2026 01:35:11 -0800
+ Fri, 04 Dec 2026 01:45:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=Y+1+r8i8;
- dkim=pass header.i=@ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b=YTRxpI6f;
- spf=pass (domain: ti.com, ip: 148.163.150.75, mailfrom: danishanwar@ti.com)
+ dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=D8Z+UIKU;
+ dkim=pass header.i=@list.ti.com header.s=selector1 header.b=ZryiXoos;
+ spf=pass (domain: list.ti.com, ip: 148.163.150.75, mailfrom: prc@list.ti.com)
 Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B45LC4m3085523
-	for <meta-ti@lists.yoctoproject.org>; Fri, 4 Dec 2026 03:35:11 -0600
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B45LASD3085365
+	for <meta-ti@lists.yoctoproject.org>; Fri, 4 Dec 2026 03:45:14 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=47bmi2PI4HKD0
-	iLkf0m7L/122EmJ7XUxt8D8M3n5rJk=; b=Y+1+r8i8VbpGoAjlFu0KNmdU0p2Lo
-	iDbGAh4ows/4o52xWz8kaiHCQFf0Ml5yZuUS0aAVBH6pFZOjRQHoA0w/ZFdGW4sh
-	mk2MK3Q2DJY17G1MiV5t8XISr0d5RbJo6fCPkmST8C6mdWqXiJsaBIUWIPxb2mOK
-	8yaAT+ElwEK8g6GzQZM9jbZInsglDM2K6IpPo8g0jnAThHOxN2Qih+7+C/d2FkAx
-	TB0wLp9wE/Upst+LwjP6V67lcSSXQnTPIcKyjoaJCtTs2AnFvO4rEpxigzU3P6WF
-	o5djfyADy/mrgayL8X78ELuHUw9yJSvDobqMYet3cCUYmdBPdAAXhxjUg==
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011066.outbound.protection.outlook.com [40.93.194.66])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jbqa1130u-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=zLa1p2XatrzPwjDsx0EdHARm7a4QDF6KkjCC5SAWo
+	Ak=; b=D8Z+UIKUCDVemr2Fi9FsglsxwVy3BF9LlpXPklvnYbJK2qMIma0a/3TFh
+	iM2PR/gFqzdfB+3b80n2+3CUyMls0xqRWoCtwCP8swbVyvy3/rYRVJjMPw6owZ6A
+	0nZSotvADc4TyCTqVHmFQVr8qPPxzEFF16GM9azIqKLcdmDARJ4Ev3FVGdT9pNPb
+	8rc4cYG5fp0G/vb492W4nj/IH1GosjA8O2qzaVuxveyaIgVxasr4bZM3+lWeyn8w
+	2Bb0LjhCwo0reeMbOiaBcOeChCSx2X1jQeCePzK0g5Tr1c0yVHiZ3ww1jkXDjBRP
+	S0EgMd44tKY4eL9LiZRulrWH7Dz3w==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010055.outbound.protection.outlook.com [52.101.56.55])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jbqa114bt-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 03:35:10 -0600 (CST)
+	for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 03:45:14 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=A5YhXhuDzzBZySr+J1M4PsMTJt7Q2eqvMhc3njj930DvpBI+Q7XgQXHN0UUQRersx2cvNbNZPgzMjlh8y1wpmH10eqakPcJRifeaBiqIYBPKUdrGReX3UmQBy8FpcNlEuAwWBkNQuvEPnA0EPb9XnD+oL1Cqye1UuIl6TdL+J7o7KtKwGbOAXq/vqf1df3bH+0QdSkYiDzZ7h5untfS301QB9Ll3Z+n1dCZJ4qpUHIkHiMzDeYh6Q9lPXsXumU6ggzFxRIcOih40O97b+y5EoX2PI8ZT4JvIwAiPksDIdB+rkfH9pZ+UrxWNrjsiDtI25taM8FL3+/v5gbmqQYX4/g==
+ b=Av6ZCP7PUF4UeeriyOSw1R9ntZtLYra4JTUe1iiezj8mgy4+rPlscWVfOccnKTbWC/ysXMlWCI/73GqtD7Ui9wM9zZq2gx93PYqWfWzm8j8SMOAHzzuGxESiMAmbAbwq0TZwKfDg2tdWWTNsZeiRYk/P15GUSjyyJE7wi7xTjhdp+od71jDRFV4NxhunUseeDprPJo/HD8zG73Ji6EOhMDNEbztT73bYNhixGVSCBqBL3lLbfqWvBlRIkHvbG+MmTuYFOOabq3REGj4Vt6HOeMWt7SbdD2pf16GGyeSWI9DpPRIbsGKQxScuGWrhriKU4E3eKfrf7v7kzifE3YRWhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=47bmi2PI4HKD0iLkf0m7L/122EmJ7XUxt8D8M3n5rJk=;
- b=cfFraHaihHhsJAMeNyFrajFy16w1vcKUOlHn1BQLmfMl1h0mbSj6kAiMJ2MHqvkYkCBqWteqplKz6ZUNKyBS8lslgfo9YvKGm40ENcO35vVAYJJzHCvWT2/dB54dOAONjHd/G8xMOyEK5hmkbvRY/X7pnJVUdbv4RGEDRFfVSgxHSuuJFO1CahhLEJ/4Ird6iOfxn2fG+bX0JxjL6imVlc6qtl5Py1wbK/u5GN2Vfp1GY3HqRxhg0rNFxcqTwLFryMrH1eheSqhYxeI8iYQgwcP24w/QXKev3zrce9Pzd9tucNrMBhYgBbuZ/YFw2lnpiEqgJtBHTN+KjiZhCMQJKg==
+ bh=zLa1p2XatrzPwjDsx0EdHARm7a4QDF6KkjCC5SAWoAk=;
+ b=imUM3MHEFWSipixCMcszKxx13S2CYT5965YQ2tilXC2h7U/WpIyN5g0a6HcLk4MNf5yr7UjU1iyPDNFipVzhXad+HF5Ju0BvI4FJ0zIW4ncQPRbokOlDwZXWv6HMs0KZGVNBHNmdKR7TtrWq7fJLdhc3ZNMtMzEDxDh9GfEJuUhGYahBSbauEOV3Tw9lRyDhsk7TXqYAK6F+sVqcHo1kCrkRSYwyV3DdFUcVQZFeSI+FN7SW3WLFadCuDp/6LnvfRlwjSlRfQxlv12fwrwfIevk+GcQb3LHa+n9Nrc14rsOjxDzy6bHpuw7LlEs0/7wv8UeoPZ+NNasYOzcSFtPkow==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=lists.yoctoproject.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ 198.47.23.195) smtp.rcpttodomain=lists.yoctoproject.org
+ smtp.mailfrom=list.ti.com; dmarc=pass (p=quarantine sp=none pct=100)
+ action=none header.from=list.ti.com; dkim=none (message not signed); arc=none
+ (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=list.ti.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=47bmi2PI4HKD0iLkf0m7L/122EmJ7XUxt8D8M3n5rJk=;
- b=YTRxpI6fBxXfKk4R5oePVTjSTrrbmGyC1D9vQAGD605qBAY1iBbXb4JAy56kDjTMmrfLFTt/mgCJdAu8KstnsPdofCmixWTd2twy5xDhI8dykvPKUIpmz3wt78e+MuEupkOJQ5ndWaedswYLdSVFnaSE28DbCW2wEZg0hEYQ1Uw=
-Received: from BL1PR13CA0206.namprd13.prod.outlook.com (2603:10b6:208:2be::31)
- by SA2PR10MB4476.namprd10.prod.outlook.com (2603:10b6:806:f9::16) with
+ bh=zLa1p2XatrzPwjDsx0EdHARm7a4QDF6KkjCC5SAWoAk=;
+ b=ZryiXoosE4BSS9g+LuHQzfCvo4QEbXqhdOkSaX48GsF2sTQcXEgar3CX/St9PfOg7rDEP+Fpfzyn7vif1hsdQ4/pE3jLGH/DB5jnVoTDGnZvyN+c6dr39gcg8/S+O3OvT5zzU1SAiuucXMn5t8iTa7ZaQuLtiy/3ViKpTo5mFLZv1I435YKi6QhY7ZPOA4CjOcwFzNqiu6qWW6P6+02+K1aJwK57V3akvByI16T11rN7QjViU6d24MAXa9K2V0z8ZDlouSmGwxAFt+v4ZJT8Zr6Co6XeqpzzI1NvjE7nQWdJs7/8kW5/nepTOHe2Wx8GYvHj5bV0hnY7XkNcmmZKxw==
+Received: from PH7P220CA0178.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::17)
+ by BLAPR10MB4899.namprd10.prod.outlook.com (2603:10b6:208:323::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 09:35:06 +0000
-Received: from IA0PEPF0000003E.namprd03.prod.outlook.com
- (2603:10b6:208:2be:cafe::2a) by BL1PR13CA0206.outlook.office365.com
- (2603:10b6:208:2be::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Fri, 4
- Dec 2026 09:35:06 +0000
+ 2026 09:45:11 +0000
+Received: from MW3PEPF00001657.namprd21.prod.outlook.com
+ (2603:10b6:510:33b:cafe::ab) by PH7P220CA0178.outlook.office365.com
+ (2603:10b6:510:33b::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 09:45:11 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- IA0PEPF0000003E.mail.protection.outlook.com (10.167.249.75) with Microsoft
+ is 198.47.23.195) smtp.mailfrom=list.ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=list.ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of list.ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ MW3PEPF00001657.mail.protection.outlook.com (10.167.249.201) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 09:35:05 +0000
-Received: from DFLE201.ent.ti.com (10.64.6.59) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.2 via Frontend Transport; Fri, 4 Dec 2026 09:45:10 +0000
+Received: from DLEE201.ent.ti.com (157.170.170.76) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 4 Dec
- 2026 03:34:26 -0600
-Received: from DFLE214.ent.ti.com (10.64.6.72) by DFLE201.ent.ti.com
- (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 03:44:47 -0600
+Received: from DLEE206.ent.ti.com (157.170.170.90) by DLEE201.ent.ti.com
+ (157.170.170.76) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 4 Dec
- 2026 03:34:26 -0600
-Received: from fllvem-mr07.itg.ti.com (10.64.41.89) by DFLE214.ent.ti.com
- (10.64.6.72) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 03:44:47 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE206.ent.ti.com
+ (157.170.170.90) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Fri, 4 Dec 2026 03:34:26 -0600
-Received: from fllv0122.itg.ti.com (fllv0122.itg.ti.com [10.247.120.72])
-	by fllvem-mr07.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B49YQQr3845583;
-	Fri, 4 Dec 2026 03:34:26 -0600
-Received: from localhost (danish-tpc.dhcp.ti.com [10.24.73.69])
-	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6B49YPh1005253;
-	Fri, 4 Dec 2026 03:34:26 -0600
-From: MD Danish Anwar <danishanwar@ti.com>
-To: <meta-ti@lists.yoctoproject.org>
-CC: <reatmon@ti.com>, MD Danish Anwar <danishanwar@ti.com>
-Subject: [meta-ti][wrynose][PATCH] conf: k3: Add ethboot tie-test-builds configs
-Date: Fri, 4 Dec 2026 15:04:23 +0530
-Message-ID: <20261204093423.3309136-1-danishanwar@ti.com>
-X-Mailer: git-send-email 2.34.1
+ Transport; Fri, 4 Dec 2026 03:44:47 -0600
+Received: from fllvdckhpci031.itg.ti.com (fllvdckhpci031.itg.ti.com [10.64.72.41])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B49il1T320070;
+	Fri, 4 Dec 2026 03:44:47 -0600
+Received: by fllvdckhpci031.itg.ti.com (Postfix, from userid 60899)
+	id 825EF9A9C2; Fri,  4 Dec 2026 03:44:46 -0600 (CST)
+From: PRC Automation <prc@list.ti.com>
+To: MD Danish Anwar <danishanwar@ti.com>
+CC: <meta-ti@lists.yoctoproject.org>, <reatmon@ti.com>
+Subject: Re: [meta-ti][wrynose][PATCH] conf: k3: Add ethboot tie-test-builds configs
+Date: Fri, 4 Dec 2026 03:44:46 -0600
+Message-ID: <20261204094446.2891969-1-prc@list.ti.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <20261204093423.3309136-1-danishanwar@ti.com>
+References: <20261204093423.3309136-1-danishanwar@ti.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF0000003E:EE_|SA2PR10MB4476:EE_
-X-MS-Office365-Filtering-Correlation-Id: d0b571d0-2e78-40a7-a315-08df51e9e159
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001657:EE_|BLAPR10MB4899:EE_
+X-MS-Office365-Filtering-Correlation-Id: e9d82d9a-b651-4176-1d83-08df51eb49bc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|261009223027099003|18002099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 0C2e4/UDr+nX5n8ITkT9sP7Uyf2572B/Kh1dwYZqVUOg5lT7LQohM9xjv7YxZK1c8bD+hwjWenAjO9Au0pvHkmDJww13XRim+gc3mtsHC2qyre5Sj8dqAIba36NBvfSKsCaCWxgDAJKRrOYevS8aCtRQQVXAp5TywqtjXr66U0+LemIWg3HZEOMYlZII0T7pDrFk4hqNnrjfnpUnDiJ/jaG4quxJ27yT0wKq8GGWDkJTLSzaO2JA/12lTFWron0QCYUNKS5/D549AUG+tSnVyNhl9wjkUiQoAnqucfeRgmiAMk0PnlMiPLQygm/d5qm9CGLHsUCdcAeMJzO+IJqC2CIVprnnuz0MK/gBMtgM+ZsVCHzlkKZNKJFSELJxRsKMrWjUmu0AlwMlt+wFYVMTpGTC0n8W2s297TF1NsAMWaNYMZNIJUODth5buRDEQSIxgDV8ARPb3hTT1E0VfULAsyPepnDcGxx/LvQkfo1jX9KG2cvoRDWeeYTf7+xmNgNuaCmfZCQ/5GUwIWvU6bjuDpsrJfdTGQA+ikZ9lARYDrjN53OEYg6aEcI8M8muF/SrOaXZ2Ek+uOHcHUkA92J/TMc2O29G55qX45YCZH6Ep7TNejGAoJgzHreYZcRJx7nqY++0zVr7RNURq1Pk4jwFBnSG+XZfgPW0x+ewi+v0OXJdIJ1etxnByHI6/vPtJ0/eFbzuN1MQE/DcsiJqVuQSLw==
-X-Forefront-Antispam-Report: CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(261009223027099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261009223027099003|13003099007;
+X-Microsoft-Antispam-Message-Info: 4Gze5x3+MOz+TO3auSzRS/Pg4dJ9zdb7UXX1tc6PPyFw4YjZTvkgBs5gk7cNgZ/5MvEdSHg5UhZLo+517ZwlLlLk6IXune+81/erxW6FAFXB4DV3DX0U3xRUuAKLcImEzY96vZd3g0+afcNFUSTdVNTejpRJOuOhQXZOeP0gP+WODdQZ6w7tFDf94lMzXlmvNjqObspCoWwVh++krVlAhiO0ML1okjeddP9hlltO9eaO9YpaRSaokMhWBNm4M8uGAHyUaCC54vf5GeQtMWJ3kOfEXtnj7e1KSdVIAPpH/CLxFha6pUI+bVJOvSDNDH/brgx6w41XjXZnhWB9LHBZa882yxzL9O+aGcKqKt+NpcweiRHLpQy1NOFKFSkj3NnH7+GnxXnuE7thXPjV07vkqAy0MS6bxMTa38+akNzS5n8bY2V0W7upIrShjGzpxx1BqFH1FYmFssCwVHODhIpIdk8Z13B31xYRkyTqUac0UPJEo03gxfwpTlzU0NGX6SUjh2It6wNg/p1fZNj/KSSy4bS2LzW/kfv+RqC+RXOcDYRGLpzEQZgr03+GVj5XJkWFEBJF4NE+JLCSug+Bcv57nLUmnhrAc9zit73keBYZyGRZ8RaRJtnGvX+IIKSbe3NclpllI2r2+IYkLQQPR4HeMw==
+X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261009223027099003)(13003099007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: C7cAJJNOPRyOqZsCux7E59kLHr5FR6krzdyFpQjNX5WZjue++adbEkwbxjk5Qa8SOdWqZnpVb+IghPsLym+PoXmBWvzuYoaI2QB3lT828PkzA41MakcMMeFrUi4nrleaZrqSepYyVxJayOBSOKWIYhkAv7XlIUe9xePXZYO1JolGwSGjAClKKxakItmu8mME0L4QM/A/wpxdScgMUo8ewqqzOnm+FWoA8563AoVqIyzin1VYAvVLpma7qUoflH5ATm9cHC3L17rf/yOIzQIU6Jr9nedA4WocSryqBQ2WnMnk+ZWEDtXt0eqqcQSca6uQd38wAUB7kOuLVc7r9ZDn5UB4gQZgvcQL/ec0LqR6Vjy+kKPavrOIlYgEDCFRnH31UvIi4FOTYIkuW9auvSPJGSnEHncFMRKLHHp3nvrf0KtbgBAxWyH+tiVzuFTE3oKt
-X-Exchange-RoutingPolicyChecked: mh0O2YIpRNHIci49GoYPh2DD7y5Zeg24aZXQeg/+w90gqStBoRNJw78sIOf19u1VPfsJAxr+k6G4Cp4IE1n5yyldG8UpIRhgJFUqP94xe8Da1GQsE8oB9SZ+NeoHHs9fS2oi5dWOkGe9Ttzp/vqxSPby+n17DjHQrBDBPOxmE0JCT34/9VUfHGEpmA0bNBDclTZc56Q3urZPintr8LyEadk0a2kTDlCOVADK1UGskcIPpC5MqB4YrRPM7KJuvEvqUKfjJVR5YAcDg32NL+VSUycQB7enaIFdBg22KyHTmZdEU7Ra7VMBsXsO8MMHyO3w7R8hDTIksevMlCTUxxCZFg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:35:05.8656
+X-MS-Exchange-AntiSpam-MessageData-0: 6BZKwfTRCncrpqk1xgOlTCp0yEUn8I9t5hWrq0Tg9G+uc/vs6QAfY8U7THjpmr2kzf/JIJaknb1U3BXtybnIggrs7s47NKWQmKbCS7zQjDBjfCaw3fBmLNAB3XqyE0LdrojWhUCKbeEFsYF3Ven503a/itI/iscpPHGBq+eak5OE2n1TrRq0K8uA8SxdzD1ehS88Xp69NtlFbrvOYy9LfOtbZ5b3wTubAZ/DNkTNDyMYhqkczmWc7gniShEBOsGeY7VnZWWuYC34nlYh/vHLN0f7BTdFGTKhb41acfKAo+jJ9MpGeVxp9nhy8VrpB1F43eA6IbGZXIpShqPSO35tsXEWz/Jg9KRweesHeDLii9YtvlGboFhQSXyVEP9HaK+Eqis/CVZWjz0UEn5e6XgMggL2CbWzAC88aGjac4QqyaduZBbWjPSXB/gHjIpyqjvu
+X-Exchange-RoutingPolicyChecked: fWq5M4K662TSoj5vjj+iZP9MjQ2huRSYDjl/RAoYnrBlEXem0zCUf6WErYbAmOiBMatuTPy0QXiVvh+NXA14PCxTVj7LRoNTU8fvnrpDWPmtHu0/VStznKdv9jzMgp9dPq+/UaYIM5a8Bv4uCKQJEKJVKu8i0FuTnllkDNInAe2LWtAVjcDwkKiB79pTRqWJbPweMidlDXPGoScaRzOkk2yuci/IPHoscCp2tmjbQxtJQ4IaYevhHBUs2nPI+3Po+hSOhc6v+4gE9WUCpxg/qhaBiFY7pe3c5JiwnYII62U+N036/QVBRr8YQyb8kkiX/gWo46IpKNuzKRhao5dWUw==
+X-OriginatorOrg: list.ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:45:10.4747
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d0b571d0-2e78-40a7-a315-08df51e9e159
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9d82d9a-b651-4176-1d83-08df51eb49bc
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF0000003E.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001657.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR10MB4476
-X-Proofpoint-GUID: PhR4431YWo8IbRuy1UMGRUPJO5gyDOnW
-X-Authority-Analysis: v=2.4 cv=NvxE4MdJ c=1 sm=1 tr=0 ts=6b12894f cx=c_pps
- a=1t1hxDBgkqdAqWWjFE2LMw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
- a=sozttTNsAAAA:8 a=tajRQIKl8qO2-rp7ZUQA:9
-X-Proofpoint-ORIG-GUID: PhR4431YWo8IbRuy1UMGRUPJO5gyDOnW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfXwftSqvtvGD+p
- v1LBpf1ZLddh0Wc/JC8wm6czylWlBVFnoo+C0YnmycMMXusiBM3ZcfdradpCVjBGHTCco3xgLXi
- VyMLMgYCqXU01RUC8vl0AqzW9MXv57PMC4iODn/A3HHirJ+uxImSLWEQeo7/jjtshddvK6JatBC
- VUkXz6Xc1B71ppaJbzPO/+GcosprCV37jEb/wLBsq1fGth+cMs6avFhuewR6M+FqLfkDqA4RzUF
- 1VPMg8JmOqMMJFo5W0BV20VGJk5Z+DjE8wHecQUSFdB8pLQLRSuBpckgGiWhBVLAbOOjTTZZhij
- 25lzqBmzmR6ve2iKtAJqJsAmvr8ROMQFUezWrA446um814ma/acF5SnWqV1iDLZxn0c6Tp8EPfd
- 8Uen9v9bFcFLPujZelZImZiKcuWkn/KKt0CbMjFUvBClyw50bXOOE6y8eOQxdMfY/XJvp4jqJBG
- VQSg2OjW/sfhK2R3Ftw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfXzR0JhZIGy3AJ
- zRDOUCEwSfuKEdCVl3K2I3dhivHWPhadM0f7VeuG+ZpGpO2K7z8QhkuSvxEFrAYIgdD+e/2RkiH
- DAfV4mWPAY9fry+Wmf0+/ZmhXeK+Hvk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BLAPR10MB4899
+X-Proofpoint-GUID: RkK5Ub117VdaBXd5aJV1-TTvoDMGjfth
+X-Authority-Analysis: v=2.4 cv=NvxE4MdJ c=1 sm=1 tr=0 ts=6b128baa cx=c_pps
+ a=Ess5LnjAiV6zB+80YbJDlg==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
+ a=Vs-ZokuVWRQA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=iGHA9ds3AAAA:8 a=sozttTNsAAAA:8
+ a=1rCWP7SDI1Gjwa5AatIA:9 a=nM-MV4yxpKKO9kiQg6Ot:22
+X-Proofpoint-ORIG-GUID: RkK5Ub117VdaBXd5aJV1-TTvoDMGjfth
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfX7mBQG8Oqsefa
+ ZsFOZP7vJixEcKleswZ7v84MOkKFAPG9K9odFWebH/ruHQfpmj5p4xMelKypjLVDJihfTbwxz0y
+ Q4b+gR/Rcw8sM3MmdcQnoSnVXAZm2bcNIbCNNTfG+wz9jZkeUIjjUZNzKr+qJ7+fiKKq+g/OemQ
+ Itkv4On6nwqvklKcZIHZRDekM73HrfEmPgH0XBZPVKvYHO0zlYr4RDBPHA4MGrdFUDJLpJ7k0Wa
+ P8hy8w2m+bfk+whGycC7hNT5vovFGAw8vUeG782bIWK+qhuS/QptI0fRSKrudBwp40iImWuBBT6
+ o2e8//CbLKNgReFRt+UTq67O/N3fqiUhMPoovaj9MNhNaikohT/3W+KNhkkNvmitBhRfrn0XtX1
+ SvkmK8sibO2iYs0djH7ZAsIsszPT55acUFzs36cakjawu4j1gkFIWZ02VzFQD9wu4mo35xLZjiN
+ fnzsuPF4tmBRViIkaeg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfX72A2WAB78xxU
+ p2Rqb2/l3Jml4IdlhyDqs24dOsTQdNOdX7nKs+pBppxw3/Kdj9V2WYI8VKcWlRrMQMIJlYgnOMh
+ JvCJ2igcLFr7B1fzhpRlwMRO8do1Bac=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 clxscore=1011 adultscore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 clxscore=1015 adultscore=0 priorityscore=1501 impostorscore=0
  spamscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040038
 List-Id: <meta-ti.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 09:35:13 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20603
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 09:45:19 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20604
 Content-Type: text/plain; charset="utf-8"
 
-Using the UBOOT_CONFIG flow, build the Ethernet boot variants of the
-R5 (tiboot3.bin) and A53/A72 (tispl.bin, u-boot.img) U-Boot alongside
-the main config when tie-test-builds is enabled, the same way usbdfu
-is handled on the R5 side.
+meta-ti / na / 20261204093423.3309136-1-danishanwar
 
-Covers am62x, am62x-lp, am62ax, am62px, j722s, am68 and am69.
+PRC Results: PASS
 
-Signed-off-by: MD Danish Anwar <danishanwar@ti.com>
----
- meta-ti-bsp/conf/machine/am62axx-evm-k3r5.conf   | 3 ++-
- meta-ti-bsp/conf/machine/am62axx-evm.conf        | 6 ++++++
- meta-ti-bsp/conf/machine/am62pxx-evm-k3r5.conf   | 3 ++-
- meta-ti-bsp/conf/machine/am62pxx-evm.conf        | 2 ++
- meta-ti-bsp/conf/machine/am62xx-evm-k3r5.conf    | 3 ++-
- meta-ti-bsp/conf/machine/am62xx-evm.conf         | 6 ++++++
- meta-ti-bsp/conf/machine/am62xx-lp-evm-k3r5.conf | 3 ++-
- meta-ti-bsp/conf/machine/am62xx-lp-evm.conf      | 6 ++++++
- meta-ti-bsp/conf/machine/am68-sk-k3r5.conf       | 6 ++++++
- meta-ti-bsp/conf/machine/am68-sk.conf            | 6 ++++++
- meta-ti-bsp/conf/machine/am69-sk-k3r5.conf       | 6 ++++++
- meta-ti-bsp/conf/machine/am69-sk.conf            | 6 ++++++
- meta-ti-bsp/conf/machine/j722s-evm-k3r5.conf     | 3 ++-
- meta-ti-bsp/conf/machine/j722s-evm.conf          | 6 ++++++
- 14 files changed, 60 insertions(+), 5 deletions(-)
+=========================================================
+  check-yocto-patches: PASS
+=========================================================
+Patches
+----------------------------------------
+WARN - [meta-ti][wrynose][PATCH] conf: k3: Add ethboot tie-test-builds configs
+    WARN: Commit message does not include file/recipe name: conf: k3: Add ethboot tie-test-builds configs. (COMMIT-MESSAGE-2)
+        patch
+    
+    WARN: Commit message should not include directory path to recipe: conf: k3: Add ethboot tie-test-builds configs.
+              conf (COMMIT-MESSAGE-3)
+        patch
+    
+    For details on the above errors/warnings visit: https://lists.yoctoproject.org/g/meta-ti/wiki/40887
 
-diff --git a/meta-ti-bsp/conf/machine/am62axx-evm-k3r5.conf b/meta-ti-bsp/conf/machine/am62axx-evm-k3r5.conf
-index fb2fa7cf..e3d1769a 100644
---- a/meta-ti-bsp/conf/machine/am62axx-evm-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am62axx-evm-k3r5.conf
-@@ -8,9 +8,10 @@ UBOOT_MACHINE = "am62ax_evm_r5_defconfig"
- UBOOT_MACHINE:tie-test-builds = ""
- 
- UBOOT_CONFIG = ""
--UBOOT_CONFIG:tie-test-builds = "usbdfu main"
-+UBOOT_CONFIG:tie-test-builds = "usbdfu ethboot main"
- UBOOT_CONFIG[main] = "am62ax_evm_r5_defconfig"
- UBOOT_CONFIG[usbdfu] = "am62ax_evm_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62ax_evm_r5_ethboot_defconfig"
- 
- UBOOT_CONFIG_FRAGMENTS[usbdfu] = "am62x_r5_usbdfu.config"
- 
-diff --git a/meta-ti-bsp/conf/machine/am62axx-evm.conf b/meta-ti-bsp/conf/machine/am62axx-evm.conf
-index db409e5b..3679966f 100644
---- a/meta-ti-bsp/conf/machine/am62axx-evm.conf
-+++ b/meta-ti-bsp/conf/machine/am62axx-evm.conf
-@@ -33,3 +33,9 @@ KERNEL_DEVICETREE = " \
- FIT_CONF_DEFAULT_DTB = "ti/k3-am62a7-sk.dtb"
- 
- UBOOT_MACHINE = "am62ax_evm_a53_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am62ax_evm_a53_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62ax_evm_a53_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am62pxx-evm-k3r5.conf b/meta-ti-bsp/conf/machine/am62pxx-evm-k3r5.conf
-index 292b658b..79472e0c 100644
---- a/meta-ti-bsp/conf/machine/am62pxx-evm-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am62pxx-evm-k3r5.conf
-@@ -12,11 +12,12 @@ UBOOT_ECDSA_SIGN_CONFIG:bsp-next = ""
- UBOOT_ECDSA_SIGN_CONFIG:bsp-mainline = ""
- 
- UBOOT_CONFIG = "${UBOOT_ECDSA_SIGN_CONFIG} main"
--UBOOT_CONFIG:prepend:tie-test-builds = "usbdfu "
-+UBOOT_CONFIG:tie-test-builds = "usbdfu ethboot ${UBOOT_ECDSA_SIGN_CONFIG} main"
- 
- UBOOT_CONFIG[main] = "am62px_evm_r5_defconfig"
- UBOOT_CONFIG[ecdsa] = "am62px_evm_r5_defconfig"
- UBOOT_CONFIG[usbdfu] = "am62px_evm_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62px_evm_r5_ethboot_defconfig"
- 
- UBOOT_CONFIG_MAKE_OPTS[ecdsa] = "${TI_SIGN_WITH_ECDSA_KEY}"
- 
-diff --git a/meta-ti-bsp/conf/machine/am62pxx-evm.conf b/meta-ti-bsp/conf/machine/am62pxx-evm.conf
-index cbae21c4..c9b563e5 100644
---- a/meta-ti-bsp/conf/machine/am62pxx-evm.conf
-+++ b/meta-ti-bsp/conf/machine/am62pxx-evm.conf
-@@ -35,8 +35,10 @@ ECDSA_BOOT_FILES:bsp-mainline = ""
- 
- UBOOT_MACHINE = ""
- UBOOT_CONFIG = "${UBOOT_ECDSA_SIGN_CONFIG} main"
-+UBOOT_CONFIG:tie-test-builds = "ethboot ${UBOOT_ECDSA_SIGN_CONFIG} main"
- UBOOT_CONFIG[main] = "am62px_evm_a53_defconfig"
- UBOOT_CONFIG[ecdsa] = "am62px_evm_a53_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62px_evm_a53_ethboot_defconfig"
- 
- UBOOT_CONFIG_MAKE_OPTS[ecdsa] = "${TI_SIGN_WITH_ECDSA_KEY}"
- 
-diff --git a/meta-ti-bsp/conf/machine/am62xx-evm-k3r5.conf b/meta-ti-bsp/conf/machine/am62xx-evm-k3r5.conf
-index 9c8147e8..6b707007 100644
---- a/meta-ti-bsp/conf/machine/am62xx-evm-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am62xx-evm-k3r5.conf
-@@ -8,9 +8,10 @@ UBOOT_MACHINE = "am62x_evm_r5_defconfig"
- UBOOT_MACHINE:tie-test-builds = ""
- 
- UBOOT_CONFIG = ""
--UBOOT_CONFIG:tie-test-builds = "usbdfu main"
-+UBOOT_CONFIG:tie-test-builds = "usbdfu ethboot main"
- UBOOT_CONFIG[main] = "am62x_evm_r5_defconfig"
- UBOOT_CONFIG[usbdfu] = "am62x_evm_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62x_evm_r5_ethboot_defconfig"
- 
- UBOOT_CONFIG_FRAGMENTS[usbdfu] = "am62x_r5_usbdfu.config"
- 
-diff --git a/meta-ti-bsp/conf/machine/am62xx-evm.conf b/meta-ti-bsp/conf/machine/am62xx-evm.conf
-index 5f75943c..9eaf1a99 100644
---- a/meta-ti-bsp/conf/machine/am62xx-evm.conf
-+++ b/meta-ti-bsp/conf/machine/am62xx-evm.conf
-@@ -33,3 +33,9 @@ KERNEL_DEVICETREE = " \
- FIT_CONF_DEFAULT_DTB = "ti/k3-am625-sk.dtb"
- 
- UBOOT_MACHINE = "am62x_evm_a53_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am62x_evm_a53_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62x_evm_a53_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am62xx-lp-evm-k3r5.conf b/meta-ti-bsp/conf/machine/am62xx-lp-evm-k3r5.conf
-index c65c624c..46a13e3a 100644
---- a/meta-ti-bsp/conf/machine/am62xx-lp-evm-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am62xx-lp-evm-k3r5.conf
-@@ -8,9 +8,10 @@ UBOOT_MACHINE = "am62x_lpsk_r5_defconfig"
- UBOOT_MACHINE:tie-test-builds = ""
- 
- UBOOT_CONFIG = ""
--UBOOT_CONFIG:tie-test-builds = "usbdfu main"
-+UBOOT_CONFIG:tie-test-builds = "usbdfu ethboot main"
- UBOOT_CONFIG[main] = "am62x_lpsk_r5_defconfig"
- UBOOT_CONFIG[usbdfu] = "am62x_lpsk_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62x_lpsk_r5_ethboot_defconfig"
- 
- UBOOT_CONFIG_FRAGMENTS[usbdfu] = "am62x_r5_usbdfu.config"
- 
-diff --git a/meta-ti-bsp/conf/machine/am62xx-lp-evm.conf b/meta-ti-bsp/conf/machine/am62xx-lp-evm.conf
-index 44fc82ff..10f5e01c 100644
---- a/meta-ti-bsp/conf/machine/am62xx-lp-evm.conf
-+++ b/meta-ti-bsp/conf/machine/am62xx-lp-evm.conf
-@@ -27,3 +27,9 @@ KERNEL_DEVICETREE = " \
- FIT_CONF_DEFAULT_DTB = "ti/k3-am62-lp-sk.dtb"
- 
- UBOOT_MACHINE = "am62x_lpsk_a53_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am62x_lpsk_a53_defconfig"
-+UBOOT_CONFIG[ethboot] = "am62x_lpsk_a53_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am68-sk-k3r5.conf b/meta-ti-bsp/conf/machine/am68-sk-k3r5.conf
-index 4637f7a5..4cfa6d56 100644
---- a/meta-ti-bsp/conf/machine/am68-sk-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am68-sk-k3r5.conf
-@@ -5,3 +5,9 @@
- require conf/machine/include/k3r5.inc
- 
- UBOOT_MACHINE = "am68_sk_r5_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am68_sk_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am68_sk_r5_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am68-sk.conf b/meta-ti-bsp/conf/machine/am68-sk.conf
-index feabbfd1..59e9c0cf 100644
---- a/meta-ti-bsp/conf/machine/am68-sk.conf
-+++ b/meta-ti-bsp/conf/machine/am68-sk.conf
-@@ -21,3 +21,9 @@ KERNEL_DEVICETREE = " \
- "
- 
- UBOOT_MACHINE = "am68_sk_a72_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am68_sk_a72_defconfig"
-+UBOOT_CONFIG[ethboot] = "am68_sk_a72_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am69-sk-k3r5.conf b/meta-ti-bsp/conf/machine/am69-sk-k3r5.conf
-index b989cf98..3d653592 100644
---- a/meta-ti-bsp/conf/machine/am69-sk-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/am69-sk-k3r5.conf
-@@ -5,3 +5,9 @@
- require conf/machine/include/k3r5.inc
- 
- UBOOT_MACHINE = "am69_sk_r5_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am69_sk_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "am69_sk_r5_ethboot_defconfig"
-diff --git a/meta-ti-bsp/conf/machine/am69-sk.conf b/meta-ti-bsp/conf/machine/am69-sk.conf
-index 3785dca6..64758b51 100644
---- a/meta-ti-bsp/conf/machine/am69-sk.conf
-+++ b/meta-ti-bsp/conf/machine/am69-sk.conf
-@@ -22,5 +22,11 @@ KERNEL_DEVICETREE = " \
- "
- 
- UBOOT_MACHINE = "am69_sk_a72_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "am69_sk_a72_defconfig"
-+UBOOT_CONFIG[ethboot] = "am69_sk_a72_ethboot_defconfig"
- 
- MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS += "ti-eth-fw-j784s4"
-diff --git a/meta-ti-bsp/conf/machine/j722s-evm-k3r5.conf b/meta-ti-bsp/conf/machine/j722s-evm-k3r5.conf
-index 3cb95142..b3ab772b 100644
---- a/meta-ti-bsp/conf/machine/j722s-evm-k3r5.conf
-+++ b/meta-ti-bsp/conf/machine/j722s-evm-k3r5.conf
-@@ -8,8 +8,9 @@ UBOOT_MACHINE = "j722s_evm_r5_defconfig"
- UBOOT_MACHINE:tie-test-builds = ""
- 
- UBOOT_CONFIG = ""
--UBOOT_CONFIG:tie-test-builds = "usbdfu main"
-+UBOOT_CONFIG:tie-test-builds = "usbdfu ethboot main"
- UBOOT_CONFIG[main] = "j722s_evm_r5_defconfig"
- UBOOT_CONFIG[usbdfu] = "j722s_evm_r5_defconfig"
-+UBOOT_CONFIG[ethboot] = "j722s_evm_r5_ethboot_defconfig"
- 
- UBOOT_CONFIG_FRAGMENTS[usbdfu] = "am62x_r5_usbdfu.config"
-diff --git a/meta-ti-bsp/conf/machine/j722s-evm.conf b/meta-ti-bsp/conf/machine/j722s-evm.conf
-index 8d69a23e..6df44eae 100644
---- a/meta-ti-bsp/conf/machine/j722s-evm.conf
-+++ b/meta-ti-bsp/conf/machine/j722s-evm.conf
-@@ -16,3 +16,9 @@ KERNEL_DEVICETREE = " \
- "
- 
- UBOOT_MACHINE = "j722s_evm_a53_defconfig"
-+UBOOT_MACHINE:tie-test-builds = ""
-+
-+UBOOT_CONFIG = ""
-+UBOOT_CONFIG:tie-test-builds = "ethboot main"
-+UBOOT_CONFIG[main] = "j722s_evm_a53_defconfig"
-+UBOOT_CONFIG[ethboot] = "j722s_evm_a53_ethboot_defconfig"
 
-base-commit: 4b52aeb056d58286dd9291be026634b8de134377
--- 
-2.34.1
+
+=========================================================
+  apply-yocto-patch: PASS
+=========================================================
+wrynose
+=====================
+Summary:
+- Patch Series: [meta-ti][wrynose][PATCH] conf: k3: Add ethboot tie-test-builds configs
+- Submitter: From: MD Danish Anwar <danishanwar@ti.com>
+- Date: Date: Fri, 4 Dec 2026 15:04:23 +0530
+- Num Patches: 1
+- Mailing List (public inbox) Commit SHA: be90ef96ff0422d578f770ee964488b7d0194afa
+
+Applied to:
+- Repository: lcpd-prc-meta-ti
+- Base Branch: wrynose-wip
+- Commit Author: Ryan Eatmon <reatmon@ti.com>
+- Commit Subject: ti-bsp: Add initial ti-7_3 support
+- Commit SHA: 2dcff088c86e72a6110bf0e99eaa182f5849a8e3
+
+Patches
+----------------------------------------
+All patches applied
+
+
+
+=========================================================
+  check-yocto-repo: PASS
+=========================================================
+wrynose
+=====================
+PASS
+
+
+
+=========================================================
+  yocto-check-layers: PASS
+=========================================================
+wrynose - PASS
+=====================
+All checks passed
+
+
 
