@@ -1,604 +1,228 @@
-Received: from mailout4.zoneedit.com (mailout4.zoneedit.com [64.68.198.64])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3315.1796348724798009850
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3395.1796349124786219563
  for <meta-ti@lists.yoctoproject.org>;
- Thu, 03 Dec 2026 17:45:25 -0800
+ Thu, 03 Dec 2026 17:52:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: denix.org, ip: 64.68.198.64, mailfrom: denis@denix.org)
-Received: from localhost (localhost [127.0.0.1])
-	by mailout4.zoneedit.com (Postfix) with ESMTP id B208D40B13;
-	Fri,  4 Dec 2026 01:45:23 +0000 (UTC)
-Received: from mailout4.zoneedit.com ([127.0.0.1])
-	by localhost (zmo14-pco.easydns.vpn [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id hgMDwKZYorD6; Fri,  4 Dec 2026 01:45:23 +0000 (UTC)
-Received: from mail.denix.org (pool-100-15-87-159.washdc.fios.verizon.net [100.15.87.159])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mailout4.zoneedit.com (Postfix) with ESMTPSA id 7C47140865;
-	Fri,  4 Dec 2026 01:45:22 +0000 (UTC)
-Received: from gimli.cabin (argonath.cabin [172.31.1.2])
-	by mail.denix.org (Postfix) with ESMTP id B3067176235;
-	Thu,  3 Dec 2026 20:45:21 -0500 (EST)
-From: Denys Dmytriyenko <denis@denix.org>
-To: meta-ti@lists.yoctoproject.org
-Cc: "Denys Dmytriyenko (TI)" <denys@konsulko.com>
-Subject: [master][PATCH] meta-ti: migrate to the new layer config format
-Date: Thu,  3 Dec 2026 20:45:20 -0500
-Message-Id: <20261204014520.33418-1-denis@denix.org>
-X-Mailer: git-send-email 2.35.3
+ dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=iYNKL3FK;
+ dkim=pass header.i=@list.ti.com header.s=selector1 header.b=goRstClU;
+ spf=pass (domain: list.ti.com, ip: 148.163.154.28, mailfrom: prc@list.ti.com)
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40jb903537437;
+	Thu, 3 Dec 2026 19:52:01 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=O3vP7j/4iAiQiIAq+UF9+EYz/BwFdA2vbjh/jkuQ5
+	VQ=; b=iYNKL3FKLkrrMTqZI+PqVe03GSlCxFwemfyfEJjUAHzW1mSGcwK5LxzVi
+	XJSRA9BRA/7onw3pFPyBFfqmngi6q9eJ0bhx5idtlcRCn93Ivf75TfqFOxGfotgw
+	fnwxjMLyO3rVeCgkeGd5FIDAErJbQpCSe1IFntgp9ZH8rkBrgWepEALJDScOTuu3
+	+BosBxRITyomKCk4AD0+o6fA5VaQtsUcb7ekWcRczV/ZDO/NIKzf8pA6/9mWKwnI
+	XRbWd7myvDVjTvV72ueNxR6AyU3iyXFEtR5Q/2NEP3o6ciiAmtOa9Z1TAQNa70mf
+	sVsl/pR9xFmyC2MGMxY3zWk154Bxw==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010020.outbound.protection.outlook.com [52.101.193.20])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbg44ryte-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 19:52:01 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JNnzyC8nMJCoX0fyVJ5md5U6WcohJJQriiBibtjY2uxXH5DdwniHqfAB98sHiUZYBQJ0vQtGGCXc9eGpJwdKbcwyWDJyuW+IwZQyOLc2/ZI9qssvINDN6Nd8Lt7qJS7K9rZ0w7BI5coXrcW/h75vQZQbxJkYzXCmZTExODFxd2aqVkTUX7kZmsr/iUVBEFJnCeDF95RvcZkBup75y33YEUH43baZdtJJy94ppA9DV7XWEszqHP7MG9pSKeOidnqsxbBkOvtvRKycwuNX5ms0SNJFJHjHYhq7aBkzzR5VuKPZUluzmvbHYT0EoZjZvZAAHWay8yk6VJ8lP7rKBTiFjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O3vP7j/4iAiQiIAq+UF9+EYz/BwFdA2vbjh/jkuQ5VQ=;
+ b=t8q623PV1i92NHjCGm9BTR42FcZz9HH5ZbiCXYrHFGVKlBO+SxdKArTBDv5pPk/CGURA21+jkPle2WTFpa1cjylYX3WRhC8wA1EzLgQO/keB5hKtf2yiO4NiSB6qhiuukw7poLwPSf21YRnh8mqnrAODZi2vwbMeCmm277gpQU0397/YkM6t9YhS6tSMioNdw5DSgpp5FHopVbC/RBuRiUT3/AFOEeiWItsClJ9AXiWn/sCwMbkGlfoOyf0GhDgSWEbZYGn5usCJ0wTk3/EpD26I5PXyglwgkQpFEPKMTXvsLbtKYtumuO5gO8Kjk/C+bH0YqHDcPDSBgxFGdzubDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=lists.yoctoproject.org
+ smtp.mailfrom=list.ti.com; dmarc=pass (p=quarantine sp=none pct=100)
+ action=none header.from=list.ti.com; dkim=none (message not signed); arc=none
+ (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=list.ti.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O3vP7j/4iAiQiIAq+UF9+EYz/BwFdA2vbjh/jkuQ5VQ=;
+ b=goRstClUR5MikbnAfuECbNTne8DeiDi3RIr0NG7ntjQ9PUH2osJxcfSYPjBLagCiVUfadnxGsTfev1VdjIHqukF5JK1P/CfGdAbUiI+xH36Vlz6WuT0iMQ7n4L9/UQ2UVT/svmfkIiyOiOG8LSQZ+eo2NdaU9d2FrNoHOZLhkO9E6jU7s9DGnhCzPARbQ3VHvYoZVH6zPkFxk15Y4Z5QsBt01Nln8PMSftkqFRCt1M7M652x9OTl/O79qw5UkX/eH/qEriG9tE1Ki1GrGwG8thDWW2PmCLtvBFhh7kC4DuS8atT3D4Gr/PtqTkAP8j3ol94nP+PcsEodFrb9EFGrng==
+Received: from CY8PR11CA0026.namprd11.prod.outlook.com (2603:10b6:930:4a::24)
+ by DS7PR10MB5071.namprd10.prod.outlook.com (2603:10b6:5:3a1::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 01:51:58 +0000
+Received: from PH2PEPF00048918.namprd05.prod.outlook.com
+ (2603:10b6:930:4a:cafe::c) by CY8PR11CA0026.outlook.office365.com
+ (2603:10b6:930:4a::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Fri, 4
+ Dec 2026 01:51:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=list.ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=list.ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of list.ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ PH2PEPF00048918.mail.protection.outlook.com (10.167.243.74) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 01:51:56 +0000
+Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 19:51:12 -0600
+Received: from DFLE201.ent.ti.com (10.64.6.59) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 19:51:11 -0600
+Received: from fllvem-mr08.itg.ti.com (10.64.41.88) by DFLE201.ent.ti.com
+ (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 3 Dec 2026 19:51:11 -0600
+Received: from fllvdckhpci031.itg.ti.com (fllvdckhpci031.itg.ti.com [10.64.72.41])
+	by fllvem-mr08.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B41pBCC2984408;
+	Thu, 3 Dec 2026 19:51:11 -0600
+Received: by fllvdckhpci031.itg.ti.com (Postfix, from userid 60899)
+	id 21ACB9ACF4; Thu,  3 Dec 2026 19:51:11 -0600 (CST)
+From: PRC Automation <prc@list.ti.com>
+To: Denys Dmytriyenko <denis@denix.org>
+CC: <meta-ti@lists.yoctoproject.org>,
+        "Denys Dmytriyenko (TI)"
+	<denys@konsulko.com>
+Subject: Re: [master][PATCH] meta-ti: migrate to the new layer config format
+Date: Thu, 3 Dec 2026 19:51:11 -0600
+Message-ID: <20261204015111.2818689-1-prc@list.ti.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <20261204014520.33418-1-denis@denix.org>
+References: <20261204014520.33418-1-denis@denix.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH2PEPF00048918:EE_|DS7PR10MB5071:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6de5a940-d31e-4c67-0247-08df51a92dbe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|261009223027099003|13003099007|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261021121427099003|261022115727099003|261102123227099003|261026135527099003|261022105027099003|261026140227099003|56012099006;
+X-Microsoft-Antispam-Message-Info: 4Xa8POKRPBQYVAyig+sZqahjfh0Gj8BMo298mBIZHTnISpSN42DYuUTmdeSw1J1WHGeyX5Rw+YEHsz9sT4Ztr3QIQohTbDJsVKf5Z6bVDtQjLX5SJ1/CXn6jbbw1d7VTiQ73vmibBVZlR9U9Vf5Gp8V0txJh88geQWHQi0a4gXDKbO+96slau/MgHbEVec9LfPpFx47tJMla9ZdisYcVjLa6tuXiEIeRAyJWMObbm5pU9eiYe+roavccjcyUd7feVHmfc+C7ZBhWp1fhnRXQyn9dbxxrS7tai3ooAqujod9aswYvlB+m/Qh86WvTJckHurz3vLukFvZ0no3BR/OxFwJrn7l0uBaB382W1d8eCuAS9bOwCruGLZVpXx9nT1Cq3pYfIvrwZDZZV4cn8DrAFxVg3M+xNJ9CH+1fF+YJp/c/a56YmTfPkkiKOgAMr5dtbhp5fpDBMt1aqFvq7likT7QeqOS/9u94WzaeO3knXnD0RTNz9E6F0l/y36pAsWSJ5+ih0jDCZzbNCwj/g8ESFY5Sd2vESV7CjcAGz81z4ykNSSArwNirq4vyaimVQquLkiSXnLyllyTTl93djeC0G5/ZzInSh8VyH8eqbxqoJMNvxR/0c9NQ20gmN232VcnSgsKfs/QhzM8Kp+CAxLt61A==
+X-Forefront-Antispam-Report: CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(261009223027099003)(13003099007)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022115727099003)(261102123227099003)(261026135527099003)(261022105027099003)(261026140227099003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: N5LSurY7xLyU4q/cdA8Y2RCVs941PVZVZsAhQ3qDZ1JL2d1sm3Qmfjt/vYtNwUjPjD8sQ53n1JMfnhHbme4bA75z/0CQ96CLpb2X6atnzdJUWCBWRmqp3DvyfuWmWoOOhQIZWO+UgVjjk6GtFcB8vwrkDkgIkiH7K6wxfLcTf7f48a++vyHu6+RMg2Civ0KWFI2mPUQ+ZVQnvnAcXOXxN1ASEcLSigYvm7U9nw3ZN7ubeOMld16sZHDJuP1nJ50HB68arTQ1B70guc3KeDYrABMj+pDoJAzM8uE9EZ6Y055emacVtKJGtp672cnL7nPntVIeTKNVhId/JiwReXOItT1PSHCoSSaroc+eUFwG/9GSlbUPxnyqJ3Ap8Jeya//uzulNUb1tLR/Ey5/m6ezqnv2wzqBYu1Q0h8bGJX+imOwtYp7VUvCmyKz0TwN8zDfw
+X-Exchange-RoutingPolicyChecked: m2ZO6XLFnTV5zC4wYrDMbmzDGovs2ETsoOKesLMfaJGNod7dhb+9FJCuZl2XGHW9tNl7sX+Shry8Xfs/qn4LP73tBEvFJ4EsADHcEvTId66lvP4TFwiHSttDjE5XwlllHy33OB8AgPoNAlCLCfLuacXBNPisu65V8u0I7O32TVNpHNtKvgveRQ+Vb6CqycvCobiLrnJa2iHf6BSSvA7/zBGzS/jkndQ12NjoFEqTJAT8ziF6bF9XUn8UYvjRL8jzE6+dkawfCHgROLmIgAFD066Q0v5sb/svNXGuAYWnV6F6x6X/b4+0vY7SThmMCfqOHDkjaLFA6Q0jRy2gZhUhvQ==
+X-OriginatorOrg: list.ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 01:51:56.7620
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6de5a940-d31e-4c67-0247-08df51a92dbe
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH2PEPF00048918.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR10MB5071
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAwNyBTYWx0ZWRfX/9ybYkksk2Wk
+ Bc9aDJB8bgyjHWUCzTcW8nH0y4yQHvoLhtt+w2OtlhRiCDpRdnmKoqLbQqPSj0xbps3W+JfbAR2
+ u8fPVGivnJnKvgfsb17TVPH8Y9dvwfZGNJv8r8bP4PCaLgc5svWfFKx93ylwu4uzTASYu9ny4rL
+ ut6r5dI6qNGQQOl7wUy+wS89BAkvSE1a8jxV561gzhSYjP0/zKELHPN478nwTABBKtE7dmLmydn
+ yoKLhjMcnSKgMZJsf3Mtyp+xc4Zk+YnYifYwNNmin1JDo101U57LGrBZNZ6VDAouFgJ5z/1gEM3
+ EmPnxfWbRZruA+JT4t9XDMFpnpQmmpJud41BE1s55Vf2+esaestI9+C1BHWSnyCsYnuJk+7pel9
+ 2W4mAdbdhshYu1I39110guScnz5JOlbI3ue3zJGEhyexGJZen4Md/YeeOOryZ/5y5w/sDBzUJJb
+ NF3qYGSBXR+guJDqmPg==
+X-Proofpoint-GUID: 14iy9nd0rxoMeZpK7CLGwY3D1LKt_uI5
+X-Proofpoint-ORIG-GUID: 14iy9nd0rxoMeZpK7CLGwY3D1LKt_uI5
+X-Authority-Analysis: v=2.4 cv=FJqOVOos c=1 sm=1 tr=0 ts=6b121cc1 cx=c_pps
+ a=Qq37X6yQjtlUzqIQK1H1Rg==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=Vs-ZokuVWRQA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
+ a=iGHA9ds3AAAA:8 a=0gcC27t9AAAA:8 a=k-42gJp3AAAA:8 a=sozttTNsAAAA:8
+ a=a-CGDwnwlSQS433fJNQA:9 a=nM-MV4yxpKKO9kiQg6Ot:22 a=f5sM90hAhNS9OGT-JDKn:22
+ a=uCSXFHLys93vLW5PjgO_:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAwNyBTYWx0ZWRfX00QBfWULpBZ5
+ dN0+fgjVx7zJV4nNaZp5rsiHMgqGF9tzPfzWIzmYAofJUMP6vD8g10H34sff/hh+p+L5D1/264Z
+ pfaHwc1i1kOaAHVTlCGKz1wt4+lPA5E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ lowpriorityscore=0 suspectscore=0 impostorscore=0 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040007
 List-Id: <meta-ti.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 01:45:33 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20601
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Fri, 04 Dec 2026 01:52:13 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20602
 Content-Type: text/plain; charset="utf-8"
 
+meta-ti / na / 20261204014520.33418-1-denis
+
+PRC Results: FAIL
+
+=========================================================
+  check-yocto-patches: PASS
+=========================================================
+Patches
+----------------------------------------
+WARN - [master][PATCH] meta-ti: migrate to the new layer config format
+    WARN: Missing Signed-off-by by sender in commit message. (SIGNED-OFF-BY-2)
+        patch
+    
+    For details on the above errors/warnings visit: https://lists.yoctoproject.org/g/meta-ti/wiki/40887
+
+
+
+=========================================================
+  apply-yocto-patch: PASS
+=========================================================
+master
+=====================
+Summary:
+- Patch Series: [master][PATCH] meta-ti: migrate to the new layer config format
+- Submitter: From: Denys Dmytriyenko <denis@denix.org>
 From: "Denys Dmytriyenko (TI)" <denys@konsulko.com>
+- Date: Date: Thu,  3 Dec 2026 20:45:20 -0500
+- Num Patches: 1
+- Mailing List (public inbox) Commit SHA: 5c5aab2ee8c0791ac58f1b400b3416a64f8b2917
 
-The new layer configuration format being introduced in "garburn" release =
-series
-simplifies and changes how layer gets setup, by making things more automa=
-ted,
-predictable, but also more restrictive.
+Applied to:
+- Repository: lcpd-prc-meta-ti
+- Base Branch: master-next
+- Commit Author: LCPD Automation Script <lcpdbld@list.ti.com>
+- Commit Subject: CI/CD Auto-Merger: cicd.master.202612022200
+- Commit SHA: 0e62c3df024f275e8e82339f0e2df6ee6a0d4cef
 
-* There's a limited pre-defined set of variables that can be set or chang=
-ed
-  inside the layer.conf
-* Arbitrary variables can be set in the layervars.conf, but those are loc=
-al
-  to the corresponding layer only
-* Dynamic layers are handled automatically, but the directory got renamed=
- to
-  dynamic-recipes/
-* Layer-specific HOSTTOOLS adjustments need to be converted to recipe-spe=
-cific
-  RECIPE_HOSTTOOLS
-* Layer names are also being standardized to some degree
+Patches
+----------------------------------------
+All patches applied
 
-With these changes and restrictions we no longer can automatically and gl=
-obally
-set a common deploy location for images and sdks via TI_COMMON_DEPLOY. In=
-stead,
-we can make k3r5 packages deploy their artifacts inside the main Linux TM=
-PDIR
-deploy/ location.
 
-Signed-off-by: Denys Dmytriyenko (TI) <denys@konsulko.com>
----
- meta-beagle/conf/layer.conf                   | 18 ++-----
- .../recipes-kernel/linux/linux-bb.org_6.6.bb  |  2 +
- meta-ti-bsp/classes/ti-secdev.bbclass         |  2 +
- meta-ti-bsp/conf/layer.conf                   | 53 ++++---------------
- meta-ti-bsp/conf/layervars.conf               |  6 +++
- meta-ti-bsp/conf/multiconfig/k3r5.conf        |  4 +-
- .../pipewire/pipewire-ti.inc                  |  0
- .../am62dxx-evm/90-pipewire-sink.conf         |  0
- .../am62dxx-evm/91-pipewire-source.conf       |  0
- .../am62dxx-evm/92-pipewire-defaults.conf     |  0
- .../pipewire/pipewire_%.bbappend              |  0
- .../recipes-bsp/u-boot/u-boot-ti-%.bbappend   |  0
- .../packagegroup-ti-core-initramfs.bbappend   |  0
- .../initramfs-module-luks-ftpm/luksftpm       |  0
- .../initramfs-module-luks-ftpm_1.0.bb         |  0
- .../packagegroup-ti-core-initramfs.bbappend   |  0
- .../initramfs/ti-core-initramfs.bbappend      |  0
- .../conf/include/dm-verity-upstream.inc       |  0
- .../udev/udev-aragoconf_%.bbappend            |  0
- .../udev/udev-extraconf_%.bbappend            |  0
- .../recipes-kernel/linux/files/dm-verity.cfg  |  0
- .../linux/linux-ti-staging_%.bbappend         |  0
- .../initramfs/ti-core-initramfs.bbappend      |  0
- meta-ti-extras/conf/layer.conf                | 18 ++-----
- meta-ti-extras/conf/layervars.conf            |  4 ++
- meta-ti-test/README                           |  6 +++
- .../fragments/accept-commercial-license.conf  |  8 +++
- meta-ti-test/conf/layer.conf                  | 46 +++++-----------
- meta-ti-test/conf/layervars.conf              |  1 +
- .../ltp-ddt/ltp-ddt_20260130.bb               |  2 +-
- 30 files changed, 63 insertions(+), 107 deletions(-)
- create mode 100644 meta-ti-bsp/conf/layervars.conf
- rename meta-ti-bsp/{dynamic-layers/multimedia-layer =3D> dynamic-recipes=
-/meta-oe-multimedia}/recipes-multimedia/pipewire/pipewire-ti.inc (100%)
- rename meta-ti-bsp/{dynamic-layers/multimedia-layer =3D> dynamic-recipes=
-/meta-oe-multimedia}/recipes-multimedia/pipewire/pipewire/am62dxx-evm/90-=
-pipewire-sink.conf (100%)
- rename meta-ti-bsp/{dynamic-layers/multimedia-layer =3D> dynamic-recipes=
-/meta-oe-multimedia}/recipes-multimedia/pipewire/pipewire/am62dxx-evm/91-=
-pipewire-source.conf (100%)
- rename meta-ti-bsp/{dynamic-layers/multimedia-layer =3D> dynamic-recipes=
-/meta-oe-multimedia}/recipes-multimedia/pipewire/pipewire/am62dxx-evm/92-=
-pipewire-defaults.conf (100%)
- rename meta-ti-bsp/{dynamic-layers/multimedia-layer =3D> dynamic-recipes=
-/meta-oe-multimedia}/recipes-multimedia/pipewire/pipewire_%.bbappend (100=
-%)
- rename meta-ti-bsp/{dynamic-layers/openembedded-layer =3D> dynamic-recip=
-es/meta-oe}/recipes-bsp/u-boot/u-boot-ti-%.bbappend (100%)
- rename meta-ti-bsp/{dynamic-layers/openembedded-layer =3D> dynamic-recip=
-es/meta-oe}/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend =
-(100%)
- rename meta-ti-bsp/{dynamic-layers/tpm-layer =3D> dynamic-recipes/meta-s=
-ecurity-tpm}/recipes-ti/initramfs/initramfs-module-luks-ftpm/luksftpm (10=
-0%)
- rename meta-ti-bsp/{dynamic-layers/tpm-layer =3D> dynamic-recipes/meta-s=
-ecurity-tpm}/recipes-ti/initramfs/initramfs-module-luks-ftpm_1.0.bb (100%=
-)
- rename meta-ti-bsp/{dynamic-layers/tpm-layer =3D> dynamic-recipes/meta-s=
-ecurity-tpm}/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend=
- (100%)
- rename meta-ti-bsp/{dynamic-layers/tpm-layer =3D> dynamic-recipes/meta-s=
-ecurity-tpm}/recipes-ti/initramfs/ti-core-initramfs.bbappend (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/conf/include/dm-verity-upstream.inc (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/recipes-core/udev/udev-aragoconf_%.bbappend (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/recipes-core/udev/udev-extraconf_%.bbappend (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/recipes-kernel/linux/files/dm-verity.cfg (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/recipes-kernel/linux/linux-ti-staging_%.bbappend (100%)
- rename meta-ti-bsp/{dynamic-layers/security-layer =3D> dynamic-recipes/m=
-eta-security}/recipes-ti/initramfs/ti-core-initramfs.bbappend (100%)
- create mode 100644 meta-ti-extras/conf/layervars.conf
- create mode 100644 meta-ti-test/conf/fragments/accept-commercial-license=
-.conf
- create mode 100644 meta-ti-test/conf/layervars.conf
 
-diff --git a/meta-beagle/conf/layer.conf b/meta-beagle/conf/layer.conf
-index d70b9762..2d938ae7 100644
---- a/meta-beagle/conf/layer.conf
-+++ b/meta-beagle/conf/layer.conf
-@@ -1,17 +1,7 @@
--# We have a conf and classes directory, append to BBPATH
--BBPATH .=3D ":${LAYERDIR}"
-+LAYERNAME =3D "meta-beagle"
-+LAYERVERSION =3D "2"
-+LAYERSERIES_COMPAT =3D "garburn"
-=20
--# We have a recipes directory, add to BBFILES
--BBFILES +=3D "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbapp=
-end"
--
--BBFILE_COLLECTIONS +=3D "meta-beagle"
--BBFILE_PATTERN_meta-beagle :=3D "^${LAYERDIR}/"
--BBFILE_PRIORITY_meta-beagle =3D "6"
--
--LAYERSERIES_COMPAT_meta-beagle =3D "wrynose blacksail"
--
--LAYERDEPENDS_meta-beagle =3D " \
-+LAYERDEPENDS =3D " \
-     meta-ti-bsp \
- "
--
--HOSTTOOLS_NONFATAL +=3D "lz4c"
-diff --git a/meta-beagle/recipes-kernel/linux/linux-bb.org_6.6.bb b/meta-=
-beagle/recipes-kernel/linux/linux-bb.org_6.6.bb
-index 86af17d3..44a06517 100644
---- a/meta-beagle/recipes-kernel/linux/linux-bb.org_6.6.bb
-+++ b/meta-beagle/recipes-kernel/linux/linux-bb.org_6.6.bb
-@@ -75,3 +75,5 @@ SRC_URI +=3D "\
-     file://0002-avoid-using-deprecated-ERR_get_error_line.patch \
-     file://0003-use-pkcs11-provider-for-OPENSSL-MAJOR-3.patch \
- "
-+
-+RECIPE_HOSTTOOLS +=3D "lz4c"
-diff --git a/meta-ti-bsp/classes/ti-secdev.bbclass b/meta-ti-bsp/classes/=
-ti-secdev.bbclass
-index 226e154d..e8cda2a2 100644
---- a/meta-ti-bsp/classes/ti-secdev.bbclass
-+++ b/meta-ti-bsp/classes/ti-secdev.bbclass
-@@ -16,5 +16,7 @@ TI_SECURE_DEV_PKG:ti33x =3D "${TI_SECURE_DEV_PKG_CAT}/a=
-m3x"
- TI_SECURE_DEV_PKG:ti43x =3D "${TI_SECURE_DEV_PKG_CAT}/am4x"
- TI_SECURE_DEV_PKG:am57xx =3D "${TI_SECURE_DEV_PKG_AUTO}/am5x"
-=20
-+RECIPE_HOSTTOOLS +=3D "truncate"
-+
- # The SECDEV scripts may need their own location provided through the en=
-vironment
- export TI_SECURE_DEV_PKG
-diff --git a/meta-ti-bsp/conf/layer.conf b/meta-ti-bsp/conf/layer.conf
-index 97aa97da..ad50f7f0 100644
---- a/meta-ti-bsp/conf/layer.conf
-+++ b/meta-ti-bsp/conf/layer.conf
-@@ -1,52 +1,19 @@
--# We have a conf and classes directory, append to BBPATH
--BBPATH .=3D ":${LAYERDIR}"
-+LAYERNAME =3D "meta-ti-bsp"
-+LAYERVERSION =3D "2"
-+LAYERSERIES_COMPAT =3D "garburn"
-=20
--# We have a recipes directory, add to BBFILES
--BBFILES +=3D "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbapp=
-end"
--
--BBFILE_COLLECTIONS +=3D "meta-ti-bsp"
--BBFILE_PATTERN_meta-ti-bsp :=3D "^${LAYERDIR}/"
--BBFILE_PRIORITY_meta-ti-bsp =3D "6"
--
--LAYERSERIES_COMPAT_meta-ti-bsp =3D "wrynose blacksail"
--
--LICENSE_PATH +=3D "${LAYERDIR}/licenses"
--
--LAYERDEPENDS_meta-ti-bsp =3D " \
--    core \
-+LAYERDEPENDS =3D " \
-+    oe-core \
-     meta-arm \
- "
-=20
--LAYERRECOMMENDS_meta-ti-bsp =3D " \
--    multimedia-layer \
--    openembedded-layer \
--    tpm-layer \
--    security \
--"
--
--BBFILES_DYNAMIC +=3D " \
--    multimedia-layer:${LAYERDIR}/dynamic-layers/multimedia-layer/recipes=
-*/*/*.bbappend \
--    openembedded-layer:${LAYERDIR}/dynamic-layers/openembedded-layer/rec=
-ipes*/*/*.bbappend \
--    tpm-layer:${LAYERDIR}/dynamic-layers/tpm-layer/recipes*/*/*.bb \
--    tpm-layer:${LAYERDIR}/dynamic-layers/tpm-layer/recipes*/*/*.bbappend=
- \
--    security:${LAYERDIR}/dynamic-layers/security-layer/recipes*/*/*.bb \
--    security:${LAYERDIR}/dynamic-layers/security-layer/recipes*/*/*.bbap=
-pend \
-+LAYERRECOMMENDS =3D " \
-+    meta-oe \
-+    meta-oe-multimedia \
-+    meta-security \
-+    meta-security-tpm \
- "
-=20
- SIGGEN_EXCLUDERECIPES_ABISAFE +=3D " \
-     mesa-pvr \
- "
--
--HOSTTOOLS_NONFATAL +=3D "truncate xxd comm"
--
--TI_COMMON_DEPLOY ?=3D "${TOPDIR}/deploy-ti"
--DEPLOY_DIR_IMAGE:ti-soc =3D "${TI_COMMON_DEPLOY}/images/${MACHINE}"
--SDK_DEPLOY:ti-soc =3D "${TI_COMMON_DEPLOY}/sdk"
--PSEUDO_IGNORE_PATHS:append:ti-soc =3D ",${TI_COMMON_DEPLOY}"
--BB_BASEHASH_IGNORE_VARS:append:ti-soc =3D " TI_COMMON_DEPLOY"
--SPDX_DEPLOY_SBOM_NAME:ti-soc =3D "sbom/${PN}-deploy-sbom"
--
--MIRRORS +=3D " \
--    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;proto=
-col=3Dhttps \
--    gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;p=
-rotocol=3Dhttps \
--"
-diff --git a/meta-ti-bsp/conf/layervars.conf b/meta-ti-bsp/conf/layervars=
-.conf
-new file mode 100644
-index 00000000..39f0587f
---- /dev/null
-+++ b/meta-ti-bsp/conf/layervars.conf
-@@ -0,0 +1,6 @@
-+LICENSE_PATH +=3D "${LAYERDIR_meta-ti-bsp}/licenses"
-+
-+MIRRORS +=3D " \
-+    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;proto=
-col=3Dhttps \
-+    gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;p=
-rotocol=3Dhttps \
-+"
-diff --git a/meta-ti-bsp/conf/multiconfig/k3r5.conf b/meta-ti-bsp/conf/mu=
-lticonfig/k3r5.conf
-index e415c939..1ee864ea 100644
---- a/meta-ti-bsp/conf/multiconfig/k3r5.conf
-+++ b/meta-ti-bsp/conf/multiconfig/k3r5.conf
-@@ -1,6 +1,8 @@
- MAINMACHINE :=3D "${MACHINE}"
-+MAIN_DEPLOY_DIR :=3D "${DEPLOY_DIR}"
-=20
--DEPLOY_DIR_IMAGE:k3r5 =3D "${TI_COMMON_DEPLOY}/images/${MAINMACHINE}"
-+DEPLOY_DIR_IMAGE:k3r5 =3D "${MAIN_DEPLOY_DIR}/images/${MAINMACHINE}"
-+SDK_DEPLOY:k3r5 =3D "${MAIN_DEPLOY_DIR}/sdk"
-=20
- MACHINE:append =3D "-k3r5"
- TCLIBC =3D "baremetal"
-diff --git a/meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimed=
-ia/pipewire/pipewire-ti.inc b/meta-ti-bsp/dynamic-recipes/meta-oe-multime=
-dia/recipes-multimedia/pipewire/pipewire-ti.inc
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimedi=
-a/pipewire/pipewire-ti.inc
-rename to meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimed=
-ia/pipewire/pipewire-ti.inc
-diff --git a/meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/90-pipewire-sink.conf b/meta-ti-bsp/dyna=
-mic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire/am62d=
-xx-evm/90-pipewire-sink.conf
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimedi=
-a/pipewire/pipewire/am62dxx-evm/90-pipewire-sink.conf
-rename to meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/90-pipewire-sink.conf
-diff --git a/meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/91-pipewire-source.conf b/meta-ti-bsp/dy=
-namic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire/am6=
-2dxx-evm/91-pipewire-source.conf
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimedi=
-a/pipewire/pipewire/am62dxx-evm/91-pipewire-source.conf
-rename to meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/91-pipewire-source.conf
-diff --git a/meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/92-pipewire-defaults.conf b/meta-ti-bsp/=
-dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire/a=
-m62dxx-evm/92-pipewire-defaults.conf
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimedi=
-a/pipewire/pipewire/am62dxx-evm/92-pipewire-defaults.conf
-rename to meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimed=
-ia/pipewire/pipewire/am62dxx-evm/92-pipewire-defaults.conf
-diff --git a/meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimed=
-ia/pipewire/pipewire_%.bbappend b/meta-ti-bsp/dynamic-recipes/meta-oe-mul=
-timedia/recipes-multimedia/pipewire/pipewire_%.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/multimedia-layer/recipes-multimedi=
-a/pipewire/pipewire_%.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimed=
-ia/pipewire/pipewire_%.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/openembedded-layer/recipes-bsp/u-=
-boot/u-boot-ti-%.bbappend b/meta-ti-bsp/dynamic-recipes/meta-oe/recipes-b=
-sp/u-boot/u-boot-ti-%.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/openembedded-layer/recipes-bsp/u-b=
-oot/u-boot-ti-%.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-oe/recipes-bsp/u-boot/u-boot-t=
-i-%.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/openembedded-layer/recipes-ti/ini=
-tramfs/packagegroup-ti-core-initramfs.bbappend b/meta-ti-bsp/dynamic-reci=
-pes/meta-oe/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/openembedded-layer/recipes-ti/init=
-ramfs/packagegroup-ti-core-initramfs.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-oe/recipes-ti/initramfs/packag=
-egroup-ti-core-initramfs.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/in=
-itramfs-module-luks-ftpm/luksftpm b/meta-ti-bsp/dynamic-recipes/meta-secu=
-rity-tpm/recipes-ti/initramfs/initramfs-module-luks-ftpm/luksftpm
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/ini=
-tramfs-module-luks-ftpm/luksftpm
-rename to meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initra=
-mfs/initramfs-module-luks-ftpm/luksftpm
-diff --git a/meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/in=
-itramfs-module-luks-ftpm_1.0.bb b/meta-ti-bsp/dynamic-recipes/meta-securi=
-ty-tpm/recipes-ti/initramfs/initramfs-module-luks-ftpm_1.0.bb
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/ini=
-tramfs-module-luks-ftpm_1.0.bb
-rename to meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initra=
-mfs/initramfs-module-luks-ftpm_1.0.bb
-diff --git a/meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/pa=
-ckagegroup-ti-core-initramfs.bbappend b/meta-ti-bsp/dynamic-recipes/meta-=
-security-tpm/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/pac=
-kagegroup-ti-core-initramfs.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initra=
-mfs/packagegroup-ti-core-initramfs.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/ti=
--core-initramfs.bbappend b/meta-ti-bsp/dynamic-recipes/meta-security-tpm/=
-recipes-ti/initramfs/ti-core-initramfs.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/tpm-layer/recipes-ti/initramfs/ti-=
-core-initramfs.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initra=
-mfs/ti-core-initramfs.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/conf/include/dm-ve=
-rity-upstream.inc b/meta-ti-bsp/dynamic-recipes/meta-security/conf/includ=
-e/dm-verity-upstream.inc
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/conf/include/dm-ver=
-ity-upstream.inc
-rename to meta-ti-bsp/dynamic-recipes/meta-security/conf/include/dm-verit=
-y-upstream.inc
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/recipes-core/udev/=
-udev-aragoconf_%.bbappend b/meta-ti-bsp/dynamic-recipes/meta-security/rec=
-ipes-core/udev/udev-aragoconf_%.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/recipes-core/udev/u=
-dev-aragoconf_%.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security/recipes-core/udev/ude=
-v-aragoconf_%.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/recipes-core/udev/=
-udev-extraconf_%.bbappend b/meta-ti-bsp/dynamic-recipes/meta-security/rec=
-ipes-core/udev/udev-extraconf_%.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/recipes-core/udev/u=
-dev-extraconf_%.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security/recipes-core/udev/ude=
-v-extraconf_%.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/recipes-kernel/lin=
-ux/files/dm-verity.cfg b/meta-ti-bsp/dynamic-recipes/meta-security/recipe=
-s-kernel/linux/files/dm-verity.cfg
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/recipes-kernel/linu=
-x/files/dm-verity.cfg
-rename to meta-ti-bsp/dynamic-recipes/meta-security/recipes-kernel/linux/=
-files/dm-verity.cfg
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/recipes-kernel/lin=
-ux/linux-ti-staging_%.bbappend b/meta-ti-bsp/dynamic-recipes/meta-securit=
-y/recipes-kernel/linux/linux-ti-staging_%.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/recipes-kernel/linu=
-x/linux-ti-staging_%.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security/recipes-kernel/linux/=
-linux-ti-staging_%.bbappend
-diff --git a/meta-ti-bsp/dynamic-layers/security-layer/recipes-ti/initram=
-fs/ti-core-initramfs.bbappend b/meta-ti-bsp/dynamic-recipes/meta-security=
-/recipes-ti/initramfs/ti-core-initramfs.bbappend
-similarity index 100%
-rename from meta-ti-bsp/dynamic-layers/security-layer/recipes-ti/initramf=
-s/ti-core-initramfs.bbappend
-rename to meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/=
-ti-core-initramfs.bbappend
-diff --git a/meta-ti-extras/conf/layer.conf b/meta-ti-extras/conf/layer.c=
-onf
-index b3cc5c99..20ac1dce 100644
---- a/meta-ti-extras/conf/layer.conf
-+++ b/meta-ti-extras/conf/layer.conf
-@@ -1,17 +1,7 @@
--# We have a conf and classes directory, append to BBPATH
--BBPATH .=3D ":${LAYERDIR}"
-+LAYERNAME =3D "meta-ti-extras"
-+LAYERVERSION =3D "2"
-+LAYERSERIES_COMPAT =3D "garburn"
-=20
--# We have a recipes directory, add to BBFILES
--BBFILES +=3D "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbapp=
-end"
--
--BBFILE_COLLECTIONS +=3D "meta-ti-extras"
--BBFILE_PATTERN_meta-ti-extras :=3D "^${LAYERDIR}/"
--BBFILE_PRIORITY_meta-ti-extras =3D "6"
--
--LAYERSERIES_COMPAT_meta-ti-extras =3D "wrynose blacksail"
--
--LICENSE_PATH +=3D "${LAYERDIR}/licenses"
--
--LAYERDEPENDS_meta-ti-extras =3D " \
-+LAYERDEPENDS =3D " \
-     meta-ti-bsp \
- "
-diff --git a/meta-ti-extras/conf/layervars.conf b/meta-ti-extras/conf/lay=
-ervars.conf
-new file mode 100644
-index 00000000..fb83e11b
---- /dev/null
-+++ b/meta-ti-extras/conf/layervars.conf
-@@ -0,0 +1,4 @@
-+LICENSE_PATH +=3D " \
-+    ${LAYERDIR_meta-ti-bsp}/licenses \
-+    ${LAYERDIR_meta-ti-extras}/licenses \
-+"
-diff --git a/meta-ti-test/README b/meta-ti-test/README
-index d5bf8e54..056d36a3 100644
---- a/meta-ti-test/README
-+++ b/meta-ti-test/README
-@@ -1,5 +1,11 @@
- meta-ti-test provides an additional packagegroup ti-test and some of the=
- recipes that go into that group
-=20
-+NOTE: In order to build ffmpeg and mpv that are used by the ti-test
-+packagegroup, you need to accept commercial licenses by loading the
-+corresponding config fragment from local.conf or distro.conf:
-+
-+OE_FRAGMENTS +=3D "meta-ti-test/accept-commercial-license"
-+
- This layer works with the latest Yocto Project and tracks the "master"
- branches of the corresponding layers:
-=20
-diff --git a/meta-ti-test/conf/fragments/accept-commercial-license.conf b=
-/meta-ti-test/conf/fragments/accept-commercial-license.conf
-new file mode 100644
-index 00000000..57001c52
---- /dev/null
-+++ b/meta-ti-test/conf/fragments/accept-commercial-license.conf
-@@ -0,0 +1,8 @@
-+BB_CONF_FRAGMENT_SUMMARY =3D "Accept commercial licenses for ffmpeg and =
-mpv"
-+BB_CONF_FRAGMENT_DESCRIPTION =3D "In order to build ffmpeg and mpv, one =
-needs \
-+to accept the terms of their respective commercial licenses."
-+
-+# Codecs in ffmpeg with questionable patent status are not included by
-+# default.  As this entire layer is purely optional for testing purposes=
- only
-+# and not meant to be shipped, add support for the ffmpeg commercial lic=
-ense.
-+LICENSE_FLAGS_ACCEPTED +=3D "commercial_ffmpeg commercial_mpv"
-diff --git a/meta-ti-test/conf/layer.conf b/meta-ti-test/conf/layer.conf
-index 24a22074..a3e20092 100644
---- a/meta-ti-test/conf/layer.conf
-+++ b/meta-ti-test/conf/layer.conf
-@@ -1,40 +1,18 @@
--# We have a conf and classes directory, append to BBPATH
--BBPATH .=3D ":${LAYERDIR}"
-+LAYERNAME =3D "meta-ti-test"
-+LAYERVERSION =3D "2"
-+LAYERSERIES_COMPAT =3D "garburn"
-=20
--# We have a recipes directory, add to BBFILES
--BBFILES +=3D "${LAYERDIR}/recipes*/*/*.bb ${LAYERDIR}/recipes*/*/*.bbapp=
-end"
--
--BBFILE_COLLECTIONS +=3D "meta-ti-test"
--BBFILE_PATTERN_meta-ti-test :=3D "^${LAYERDIR}/"
--BBFILE_PRIORITY_meta-ti-test =3D "10"
--
--LAYERSERIES_COMPAT_meta-ti-test =3D "wrynose blacksail"
--
--# Set a variable to get to the top of the metadata location
--TITESTBASE :=3D '${@os.path.normpath("${LAYERDIR}/")}'
--
--LICENSE_PATH +=3D "${LAYERDIR}/licenses"
--
--LAYERDEPENDS_meta-ti-test =3D " \
--    core \
-+LAYERDEPENDS =3D " \
-     meta-ti-bsp \
--    openembedded-layer \
--    networking-layer \
--    filesystems-layer \
--    meta-python \
--"
--
--LAYERRECOMMENDS_meta-ti-test =3D " \
--    qt6-layer \
--    flutter-layer \
-+    meta-oe \
-+    meta-oe-networking \
-+    meta-oe-filesystems \
-+    meta-oe-python \
- "
-=20
--BBFILES_DYNAMIC +=3D " \
--    qt6-layer:${LAYERDIR}/dynamic-layers/qt6-layer/recipes*/*/*.bbappend=
- \
--    flutter-layer:${LAYERDIR}/dynamic-layers/flutter-layer/recipes*/*/*.=
-bbappend \
-+LAYERRECOMMENDS =3D " \
-+    meta-qt6 \
-+    meta-flutter \
- "
-=20
--# Codecs in ffmpeg with questionable patent status are not included by
--# default.  As this entire layer is purely optional for testing purposes=
- only
--# and not meant to be shipped, add support for the ffmpeg commercial lic=
-ense.
--LICENSE_FLAGS_ACCEPTED:append:ti-soc =3D " commercial_ffmpeg commercial_=
-mpv"
-+LAYER_FRAGMENT_RECOMMENDS_ANY =3D "meta-ti-test/accept-commercial-licens=
-e"
-diff --git a/meta-ti-test/conf/layervars.conf b/meta-ti-test/conf/layerva=
-rs.conf
-new file mode 100644
-index 00000000..f468ce0a
---- /dev/null
-+++ b/meta-ti-test/conf/layervars.conf
-@@ -0,0 +1 @@
-+LICENSE_PATH +=3D "${LAYERDIR_meta-ti-test}/licenses"
-diff --git a/meta-ti-test/recipes-devtools/ltp-ddt/ltp-ddt_20260130.bb b/=
-meta-ti-test/recipes-devtools/ltp-ddt/ltp-ddt_20260130.bb
-index 136651af..0ad5b606 100644
---- a/meta-ti-test/recipes-devtools/ltp-ddt/ltp-ddt_20260130.bb
-+++ b/meta-ti-test/recipes-devtools/ltp-ddt/ltp-ddt_20260130.bb
-@@ -1,4 +1,4 @@
--FILESEXTRAPATHS:prepend :=3D "${TITESTBASE}/recipes-devtools/ltp-ddt/ltp=
--ddt:"
-+FILESEXTRAPATHS:prepend :=3D "${LAYERDIR_meta-ti-test}/recipes-devtools/=
-ltp-ddt/ltp-ddt:"
-=20
- require ltp_${PV}.inc
-=20
---=20
-2.35.3
+=========================================================
+  check-yocto-repo: FAIL
+=========================================================
+master
+=====================
+FAIL
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-oe/recipes-bsp/u-boot/u-boot-ti-%.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-oe/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security/recipes-core/udev/udev-aragoconf_%.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security/recipes-core/udev/udev-extraconf_%.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security/recipes-kernel/linux/linux-ti-staging_%.bbappend
+    
+    WARN: You might need a " " as the first character for the :append. (APPEND-2)
+        meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend:2
+            TI_CORE_INITRAMFS_EXTRA_INSTALL:append = "${@' initramfs-module-dmverity cryptsetup util-linux-mount' if d.getVar('DM_VERITY_IMAGE') else ''}"
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initramfs/packagegroup-ti-core-initramfs.bbappend
+    
+    WARN: .bbappend files might need a guard to make them check-layer compliant. (GUARD-1)
+        meta-ti-bsp/dynamic-recipes/meta-security-tpm/recipes-ti/initramfs/ti-core-initramfs.bbappend
+    
+    For details on the above errors/warnings visit: https://lists.yoctoproject.org/g/meta-ti/wiki/40887
+
+
 
