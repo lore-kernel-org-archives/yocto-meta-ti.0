@@ -1,211 +1,294 @@
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3520.1797362506110481177
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3479.1797362534947924112
  for <meta-ti@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 11:21:46 -0800
+ Tue, 15 Dec 2026 11:22:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=arLC3Mom;
- dkim=pass header.i=@list.ti.com header.s=selector1 header.b=PSUT4Bu2;
- spf=pass (domain: list.ti.com, ip: 148.163.150.75, mailfrom: prc@list.ti.com)
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BFICdUI1757122;
-	Tue, 15 Dec 2026 13:21:43 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
+ dkim=pass header.i=@ti.com header.s=proofpoint-05-2026 header.b=PE1g7Cpu;
+ dkim=pass header.i=@ticloud.onmicrosoft.com header.s=selector1-ticloud-onmicrosoft-com header.b=JXaURzoa;
+ spf=pass (domain: ti.com, ip: 148.163.154.28, mailfrom: reatmon@ti.com)
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFICskE1373957;
+	Tue, 15 Dec 2026 13:22:13 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=IIbkeoXAyWytdMtOXogdFCKgJveVj/4NyEgW3gvDv
-	60=; b=arLC3Mom7BNDb92UJThck/MtJkaWz/AjMkbt9qw0SOU7GSzPtZi7BF0qk
-	DkN0snS2y7A2C3YCsSZYdpUFIrN1k0MvrVpP9eUDVkD5I773Q5A8NzKWJDaCN5EF
-	tDUAIU0HkpYpCbnG98+AY9ZgUtEiTqcndk1fjxZYfSn8AFHNqPdjNwRLnNwkgwue
-	30TJ5cZI/jWHidTBJc5U6+NWIURN2e3lBJa/oETlM13uWzk0CrC4ouaXkWH963b3
-	HQ2GL7FK6dMIYUwszyUwrl1duz/FbtcVzaahBlCTv2njk/l0atXsqClfzXg8Ex4Y
-	Fpq8GsSNLPQ9JByQv/p5L1zohGVUQ==
-Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013040.outbound.protection.outlook.com [40.93.196.40])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jk2gxkjgt-1
+	proofpoint-05-2026; bh=egS/YM9HNj2CpQVAuNu0uebE34PWXwVGInxDhVkg0
+	lw=; b=PE1g7CpuM+Ht1BTyNCV2yayT2mKOrQVz7jAR40lZF8D0jcuZ6COFORaQX
+	tgzTDT4vEIK0IChruPiQJvE9ILYAn0rn5LRAsaW5wjMJEODmKippKtFKRtyOeGa0
+	EKWnkdZrkZoqe6E08J3t+8GgaWPFXQAsM/DACtWsGET8za6aoNaQLB/VHJPAse/P
+	BMsLspH59VAIrFfh+KBcAJqS/DANjUjENJR9z6YiFN0GFYZaVUG1PnaMlNuitAB+
+	WkoD4a/ltotCI9a2L0dD1rUwDVuarB7Ds8r7W82Gf6TEwUdnT1WZ2RHrPUWa0tAT
+	Ea/DxXSX86h2T9MxzsO4ewif4CWKA==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010055.outbound.protection.outlook.com [52.101.56.55])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jjyr7ve6d-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 13:21:43 -0600 (CST)
+	Tue, 15 Dec 2026 13:22:13 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tLKbyGq+wbvd3W6utSPwpvvPgXejNw/752b/iJX3b/Ws5T2x9WyL6WMSuAfOYnWSSL9QuQnfCuU59CGypOw2XLElG53s6P4Oi4j3dH0wc+fSRo207j/A5DoOglHPNU4FO0swcveBIYT7+azmf0m1LaGWZC51JiIyCYWdEbrjwune1j1qfz0spl2GY9FWCT53FGS/JRy2TUtaD7o3oxylShmB7cx/xQT8rwgCmHf6IYyronx+4bk8VZjGztn9Sw/7wCYh0tiaNx9SbtPdqP8IcxBPjHQNlZavQsSKD9fuYTcOrOwXu1rTxRIf5WNUQ40s7NsyAUrweNQGAeKGxuDZ/g==
+ b=Pfi0if0jKyVmRNxS4uSlrWd8+Tf0yFF5seCbKIztnO1TvM6JtcjKGoGMflYHMK9xIXruAq6a4FwJ9dxjQgzbo6w1E6P/rsxpKwi6xahn7KiDiHkieVz2ATstvi+MGJQoxc6qeO6oDqvhx84OjeZ2u5ewX8Qs5EbsGHPL4/CSrnlEqsIwc0FslW0qTI2fO47FAj+fCapC4cXWrW19QXBiefg6Jv/mX3+vUBo6xAMispFqaBFWl1vtfocZa1BivPOdC8mFLj5qbjJildvs70845q+qHjSGWcNjP+7fzmCLKGu2jhFSGRmvxWy9AUuKXzCD0VhIjAQCDcu8nkSLewppog==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IIbkeoXAyWytdMtOXogdFCKgJveVj/4NyEgW3gvDv60=;
- b=fRvy9pey9YOXxEQhSzMA4oTEf5OpzJV+WVHr1kGevyKqoLi+b6/Z/r7FBfl7hqoxk/MSth9uuTpWcYRBEV0tWx2Njdn6UoCZK4LH5A3+xwHe972THcBhYYwlmQupwdZ59aWkXwSvXUBRjOvLZ+aYZswlRP71WCctqFRH0GqS+b3ToZK8WsTpm926Zf5aorgyFcn6h2sTqaf2NEetb2bhKeP0kmDaz4Er9nclzK5/CpaxjcBGil5AUHZrtL4BLJWnykQLh1fCigM0lvRRLK8ueSuCcQXlD79ZWtlNf+CmzK57V2AlOyeUngJnnOjC9n9w6eg1+2i9rl7rX52zLOiIeA==
+ bh=egS/YM9HNj2CpQVAuNu0uebE34PWXwVGInxDhVkg0lw=;
+ b=oYc++9NApBC5GtdRB8I2BFia0+MaviyRRyy3DxgD/nQUl2QwrFvILSCB3wftd21xaCgv4hd1r5ommy++kKVmw8snErNy49txido78N6tnejMEw7zCqe2XdAwHQLpjMuemX4JLBW4Jj2nGExo0YzU47BN7Ey0XAwEW70VxMToULb/ZHYqOnGDIQJ2RQUly0/UWHcACCSnVFGNDIN++d9lKkMyTc42Je3FyDYbPKFTHsGEjz4akrXjQV8k1OELRyPdGptxQyYbIoCsj53XLC625YnJLj0YoPdpUFoTvnWRqcJYxIh78BcfyrIc2IPeUzfAJvf7KA0m6GfILF0WzS3F8Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=lists.yoctoproject.org
- smtp.mailfrom=list.ti.com; dmarc=pass (p=quarantine sp=none pct=100)
- action=none header.from=list.ti.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=list.ti.com;
- s=selector1;
+ 198.47.23.194) smtp.rcpttodomain=lists.yoctoproject.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IIbkeoXAyWytdMtOXogdFCKgJveVj/4NyEgW3gvDv60=;
- b=PSUT4Bu2FBHetXNkZvnQzOVT9glSoYfwySxXbZPEcjFRaJj36OXfy7jD8uHvssaFVAxZBV5df/dow9MQBZrOj+sSv1WqQnSjwxnPMGQEcK1ReF/Twuj/E0sMbdZeqJ9c9aC+G8Nhiy0zJeVtWvWsKhMVoMO27lGfrv3agCOslOt67i/RLfBcqmAIHz+RRebde/xiAr98/6zadqCBTJvOTrYKXI/OMAAUC2qQG3c5+3M7v4EYXd73Xy/2YDRXYWfC7sQirWIt4DtgRpBd+eZOWdaM12n3KuYbtCf3uBEodoZBBZKguZYgf97Y8TbnGtKjxubXqY+pkE0P/GyWBmXcjA==
-Received: from DS7PR03CA0272.namprd03.prod.outlook.com (2603:10b6:5:3ad::7) by
- DS7PR10MB4895.namprd10.prod.outlook.com (2603:10b6:5:3a7::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.19; Tue, 15 Dec 2026 19:21:36 +0000
+ bh=egS/YM9HNj2CpQVAuNu0uebE34PWXwVGInxDhVkg0lw=;
+ b=JXaURzoaNq48mxwvozsKGKp8XgInTcykghapzxbRauLjGBj/gpDxONqQL5rIB1KEwRCKroamow7UbV1K9xYXmrAEG7N1Id4iAQs8jos/Mk1pE8lmAZqITzd/TVj7epPXf5pAE5RrI/gkA6mTFE3Ada1dmnklxOnSMk5n5IgKziU=
+Received: from DS7PR03CA0287.namprd03.prod.outlook.com (2603:10b6:5:3ad::22)
+ by MN2PR10MB4382.namprd10.prod.outlook.com (2603:10b6:208:1d7::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
+ 2026 19:22:08 +0000
 Received: from DS4PEPF000001BF.namprd21.prod.outlook.com
- (2603:10b6:5:3ad:cafe::79) by DS7PR03CA0272.outlook.office365.com
- (2603:10b6:5:3ad::7) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:5:3ad:cafe::6e) by DS7PR03CA0287.outlook.office365.com
+ (2603:10b6:5:3ad::22) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 19:21:35 +0000
+ 15 Dec 2026 19:22:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=list.ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=list.ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of list.ti.com designates
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.23.194 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
 Received: from lewvzet200.ext.ti.com (198.47.23.194) by
  DS4PEPF000001BF.mail.protection.outlook.com (10.167.23.165) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Tue, 15 Dec 2026 19:21:34 +0000
-Received: from DLEE213.ent.ti.com (157.170.170.116) by lewvzet200.ext.ti.com
+ 15.21.755.3 via Frontend Transport; Tue, 15 Dec 2026 19:22:08 +0000
+Received: from DLEE200.ent.ti.com (157.170.170.75) by lewvzet200.ext.ti.com
  (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
- 2026 13:20:53 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:21:25 -0600
+Received: from DLEE203.ent.ti.com (157.170.170.78) by DLEE200.ent.ti.com
+ (157.170.170.75) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
- 2026 13:20:52 -0600
-Received: from fllvem-mr08.itg.ti.com (10.64.41.88) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:21:24 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE203.ent.ti.com
+ (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 15 Dec 2026 13:20:52 -0600
-Received: from fllvdckhpci031.itg.ti.com (fllvdckhpci031.itg.ti.com [10.64.72.41])
-	by fllvem-mr08.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BFJKqx0581732;
-	Tue, 15 Dec 2026 13:20:52 -0600
-Received: by fllvdckhpci031.itg.ti.com (Postfix, from userid 60899)
-	id 04B9A9ADAD; Tue, 15 Dec 2026 13:20:52 -0600 (CST)
-From: PRC Automation <prc@list.ti.com>
-To: Denys Dmytriyenko <denis@denix.org>
-CC: <meta-ti@lists.yoctoproject.org>, Ryan Eatmon <reatmon@ti.com>,
-        "Denys
- Dmytriyenko (TI)" <denys@konsulko.com>
-Subject: Re: [master][PATCH] recipes: convert INHIBIT_SYSROOT_STRIP to boolean
-Date: Tue, 15 Dec 2026 13:20:51 -0600
-Message-ID: <20261215192051.3413549-1-prc@list.ti.com>
-X-Mailer: git-send-email 2.43.5
-In-Reply-To: <20261215191730.1611551-1-denis@denix.org>
-References: <20261215191730.1611551-1-denis@denix.org>
+ Transport; Tue, 15 Dec 2026 13:21:24 -0600
+Received: from [10.249.64.135] ([10.249.64.135])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BFJLOmR2063701;
+	Tue, 15 Dec 2026 13:21:24 -0600
+Message-ID: <e2599845-3a1b-4dd3-b0b5-f45805c646f2@ti.com>
+Date: Tue, 15 Dec 2026 13:21:24 -0600
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [meta-ti][master][PATCH v2] classes,recipes: Adapt to new boolean
+ variables
+To: Praneeth Bajjuri <praneeth@ti.com>,
+        Denys Dmytriyenko
+	<denys@konsulko.com>,
+        <meta-ti@lists.yoctoproject.org>
+References: <18F183365D6E750A.928337@lists.yoctoproject.org>
+Content-Language: en-US
+From: Ryan Eatmon <reatmon@ti.com>
+In-Reply-To: <18F183365D6E750A.928337@lists.yoctoproject.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PEPF000001BF:EE_|DS7PR10MB4895:EE_
-X-MS-Office365-Filtering-Correlation-Id: e84ceb24-8d8e-4666-91a4-08df5ae0a236
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001BF:EE_|MN2PR10MB4382:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6f98b511-6a6e-485f-076b-08df5ae0b63f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|56012099006|261009223027099003|13003099007|18002099003|22082099003|261026140227099003|261022105027099003|261026135527099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: xjm38kkcwhZhtMvXklXf3FyZCQZELOYgPM66/YRuHoxKmssExVlLeFjROJPMjY/6k+YbIJffHaOESTzotUKxecMvcnhJuv1urRGhdS3eUkA44FsNGYl38H5f89LlIEq5vrSsrPHqbNvos5iUHdyiVVU+YAunb/xQcAObeDLJACtbVsoqQkS3Bdg0nTX3r6XWRvaT8OayRWr2TqkT6EagRHpEUSXSFy+9MVO2Gj/jqQQXiXi5bMiYtCqFLK60tqeejjDAqjlw3CDQThAh0yBnnMxDDL7dFyRaJVbiuGPneZjjpogk65ZqLi8eyJ52/kahGyeOwNyF1qlTuWqMRsWvL+fU+20kAge+MOqHqaR1o3+vzLEIlpak5DET3GlapkoHQG/HzthQByyE7lxBQkZRoxtxyZdCeLyUdo9YdP+3UKTbRzbezVlNhr9HiLezSvsjyicIc1kH+RWwWX2AbVAhKWyICREhH9fpvnItHSNMiW9H/LLKilVb6dOGo7hSBLmcFFfzn4DH3XlmFm26wVihQr/KDrjMuFwAAPC0iBSmwk80o4T4un4FYGYljMMIKgMm/Bmkb/1eshlzNld4I5k6LBBw8Yg9ya5C7HfHsMxgpAr44UXxZpLonulDhVgbHXq7
-X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(56012099006)(261009223027099003)(13003099007)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261026135527099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|4022899009|23010399003|82310400026|1800799024|36860700016|376014|261021121427099003|261021123027099003|261022115727099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003|22082099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: uSZjxw4hkyJ41Gx2mVkCrni0AFTb9mdfHPE4dZky+cyFc5gz9dskFVKD8t3jIG5EiKsADZkIhc9aNp6tI3nhJv8FRw3MLwne8v6rCuxd9EwrDaGV6fho0aeYF4og1ETX+jRq4MRD4/dwejxdoLHR7WAlCkDflhHUxgOWQSxQIugEpyEo7iPk9rKXfiWp0dXinjswSYYgEX3oriQ1CZJqP07UR92yTZKRcQUoVThge4+IaoTOtjbjw3q1tgUFlsoFbIab1emTZWv5XV04VCHb2PO5StBSPsEWNsr8bM+aZfJPzVCmimet1/J0Q1qinPaofHdkuhPjK5jHkTIsOV6mehACsv9iNuCZbkwqnKK1dHSpeTdlea3t4JZWy12G4Dx5KZQ0IrgH6Rx1eoFJ8DVITfNGhte1FQPYSFS78Ko61Q38TRFXaqBuTYRg98oAteXbDyleH9znccyDk5GIBnd9n1f6lBpJzIVH2mT1tBClxStwitOPE2G7xk5gOkYHn14IACt6UB4bT8JGqC2bIUG/LjHAkQJxLUkgF90JigcX2hlUANY6FmUfuOaXBoiTy36JOiIjUN8Wq6w0FHOCjq3or+UKGnYMgf8LpCQxJNpk6v4=
+X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(4022899009)(23010399003)(82310400026)(1800799024)(36860700016)(376014)(261021121427099003)(261021123027099003)(261022115727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003)(22082099003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: mDdhb3H1dK6ZNf9M8JM2N0r3GpAYiXavBHdMEGjpMPcFjIPV8Gnv3nN5FTDNKjTuw8/edeegmyQsUBK8iyIHA0XTqZ4RUxmZsRBPbkx1Eyxww+cJuCp7k2N7pWKr7t/r4nQAWNJeCxavGLdFUo9oWQq9mV7ke7jAHzwgy9WU9k3roTjP4qTf++P1lTCWqWMWoCpAa6hcr7/Whxmnp4ZrKaFjpRDg1nI1riJ5lb9Do1eheKoiFRd1uEy2360SehjvnwhaLRJMjkUl5BvU0tCMjqmiFrWX/3m9i4OkKqXnhQV/eutZX4Cg0ISa7iO/+p2xEDB5ua46qvfmFEv1tGyaA3A3dIKzupFRYyPFm2pNTww9jjV7ifZI/yteer5NI+1skBPwgf6tajE+ZZiGIQcX/yWErus/8loyljXNNHJO5wnGJrUpIsRFo470J8he2uZt
-X-Exchange-RoutingPolicyChecked: LDrjgk/IzkeQGAmnwEypZe39e+LLfBsUdHHjrWZsY0aCUrQ+Z+LRKjI0R4JDK7oZYMreNuY0KcnjLjWm1GSrq0PriKYPU74Q6m+VLgb/yL2NBnRjpPxuo0ItC+eiFlffKvROJWAHeCc/KkniBgP48YbxLUVsp+LfApVJ5ovj3+QEXPUQ8V4uEBYyAQ6kN8eTfIrv1HEf55FleL5HmoaVf5UsFLbUeeya7Pw+BnYShQxGIZZuCFS86dL0g6y1RmXzieGNMUZD5eZl8VEkxTAH6DgLvHobfovhcS8zdQxtS7wN6mhnYcSzwVaPcY4RMjH31TsmTktHZcLMAxj0QQXTJw==
-X-OriginatorOrg: list.ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:21:34.9470
+X-MS-Exchange-AntiSpam-MessageData-0: efwyJZwPJtoxsKKC+f85kg0Pb5OXOwJxRswp0Aio+Q5IXv3DNjbm1zxnYsBCuxmCZsYsxAzTUjQTtouKPQqxCfdI8WoKD7hnMw1GSRV7Uty+p4z050oI8I8Z2N9WnC5k7j+jTR6A8jS6nYXIGgxM0PjP2yURZF9TS5VaASXQtEd1iQSiHtYWyxMICnW5YBKyb9E7qelNG/FWpg4l0Iz94OdX1JJ3NDtJ8Slj7uIBHcdy0C8I/SsVhW5wYqUeALYt4HX9+44S2NQ+Zkq/DFdIQQz668jiG/m51Tl0D5jqLT1K1V+Dv5p9DgvBsD8VCGyLO3E1X/9oZ9MQHdr/M7MTtT590G2rOZJnwVfN0sudoYiivuqE5sH3XMz9wqshGs48UZV7yNm6zszsGtFhOjEIcq1F0/AY8f1nCDIeA+dhjhfbfIjKTdwpHmNKI63lPqsY
+X-Exchange-RoutingPolicyChecked: bChgQFlLOR8yGiSd6NqOxIS4aYr0+utCXkaYYA+NEOjnzvum1v21SiOXQnDAj6hvrHWO+SWij+fTsP9eb/zeaTasGHsFtTgyol0fMmBOE4lgqgXT0qgNK2XYYP3QLAF7SXDudotnP5WCIgluTBDGZ+db67qA+BsdFl7XS3EyeE5PsFp4d6i7pySOT0J+bmxK3VD94GInG2hbSJTG1dQrRRjzf5zamugYfIaGA69r/X8Bg6c8Nf+Ix4abEmCVYw/Q8a2FqpjEnoAIPeLNGWjAGpIvZncHS1RJDNM5HjFZ59gdFoHt8K12l2EFD8MT/o/LheKrSLs1JLWJxl3G3TkoAg==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:22:08.5608
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e84ceb24-8d8e-4666-91a4-08df5ae0a236
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6f98b511-6a6e-485f-076b-08df5ae0b63f
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource: DS4PEPF000001BF.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR10MB4895
-X-Proofpoint-ORIG-GUID: lgRXYr4FMDc9BJmCGA-WTty7_JBgFzN2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfX1l53zgAAJZ0J
- 6irTqVTw84wmVo+gTMM6vE0PJaij6u5inRlAvY6x4vXv4t99+vKwsCE+aXuicVv2EEJftVRzPvf
- mQYkC0Psf31/B84B9FD04+OuNiVrIZy/79+/YFYxETIi+QC58sZvnBEWTh6p++Yb3xNfJhtbFEa
- mubxsDPd3D63W/+w21YJM6AUSfWEKN61m/X4Ue88ozOrFAIYiMC1c6NPKDxJW+k9YKeJm/54K9E
- zj3Ws7Yz0lNKxNmDdcghRcnHtv5G17Guchi3wjkHp3riLyNKYxQy3/OTYl4qGOLGxMzrzi0InoO
- WQsahxlG6O2ySm5h44pN8Ry9kRtripjMYbRTnzIj4ime2vF/xgLcxETLcKPhNs9x9/BgiNyvafE
- EeYgl3pQfiyLT+IKIYer1nqaR1YxPEMEM/lt8++klqdK4E3FtTKLwFNm2+dQ9Iv/CkAczqK5I2w
- /5JVYOqFjH8qrZS7l3A==
-X-Authority-Analysis: v=2.4 cv=M/jYuCws c=1 sm=1 tr=0 ts=6b219347 cx=c_pps
- a=ir2fm1PSN58pTRYNFrLYRQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=Vs-ZokuVWRQA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=gO1vWkAQAl3rybz1DQOp:22 a=iGHA9ds3AAAA:8 a=0gcC27t9AAAA:8 a=k-42gJp3AAAA:8
- a=sozttTNsAAAA:8 a=sS0CmsTIw8iWv8X9-4EA:9 a=nM-MV4yxpKKO9kiQg6Ot:22
- a=f5sM90hAhNS9OGT-JDKn:22 a=uCSXFHLys93vLW5PjgO_:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfXxpc0pk8AZ/Bc
- VonvWu+c+Wb8gucr7SsS4jSeENO6rBru0ds2yexLvsh62+Km6bG7iuaudzXNV5iHet0knUow8je
- 7MR0pZRH5elM3qEvmYCyqU6LtL1ymz0=
-X-Proofpoint-GUID: lgRXYr4FMDc9BJmCGA-WTty7_JBgFzN2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR10MB4382
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfXzwR6PXMvmwFU
+ nPuA0LQ13nK2Y8Fijhzn84Tw0LXSVUr7LNFz6R3sYzqeNbDN80qKuSFMbZJIVov/UmwnSXNHnDu
+ rm1/+jDEYatz+r06f4fCkaagI5JpRJ3bgZcn57tDQK44XjXxFgGvrUsr8krMWPj1M8TYMSBIUVR
+ 4BF0GMc+52VAKMSVMpNlE8wvXEbq/ZFJ9Ci/uVL96Eo2wGerkcsN8gzYUu5KnC68glACLjS9dwq
+ 4pfgiLOVe8E+VJ/U/+zpCrrVHbI699C9k9zsHRFhGQTPLsCTMJw6/zgNI2X3Q9cWqMyzhCyP8b9
+ huaS9KU/5Qj32l2N7h4M2BkSweUCQkrZRaLAQFmJ/fSxxxPboYaUAIRiFwdjFflPJM6Zv6cludA
+ U3P2Qycth7t4IrOEUsx8bm6X096CxHCsizKMHwtEftO22e3sS5b5L3SWn4/n+FYe9Tdkj0vRymc
+ y5/OiwlwXNRB3KAWXOw==
+X-Authority-Analysis: v=2.4 cv=ZKNCCn7b c=1 sm=1 tr=0 ts=6b219365 cx=c_pps
+ a=Ess5LnjAiV6zB+80YbJDlg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=Q4-j1AaZAAAA:8
+ a=iGHA9ds3AAAA:8 a=sozttTNsAAAA:8 a=BkeOBHJQt56X6XIjVc4A:9 a=QEXdDO2ut3YA:10
+ a=9H3Qd4_ONW2Ztcrla5EB:22 a=nM-MV4yxpKKO9kiQg6Ot:22
+X-Proofpoint-GUID: -qF-lX2-PjX01Ie6F7cSQCp-EhjS0ZUw
+X-Proofpoint-ORIG-GUID: -qF-lX2-PjX01Ie6F7cSQCp-EhjS0ZUw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfXxU4+NbYuWzZu
+ XwgHKRtJ3b1QmK1c4wK6ATKSYlrpN42aCgbB73igMtdTbTOg0hSwLIdakNWe/obKU0zEFUBxMzV
+ GDlvNdlOhXAttBF+qFG+jWlok6lzgkY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 phishscore=0 impostorscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 bulkscore=0 adultscore=0 clxscore=1015
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 priorityscore=1501 phishscore=0 suspectscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150077
 List-Id: <meta-ti.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Tue, 15 Dec 2026 19:21:52 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20637
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Tue, 15 Dec 2026 19:22:22 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20638
 
-meta-ti / na / 20261215191730.1611551-1-denis
-
-PRC Results: PASS
-
-=========================================================
-  check-yocto-patches: PASS
-=========================================================
-Patches
-----------------------------------------
-WARN - [master][PATCH] recipes: convert INHIBIT_SYSROOT_STRIP to boolean
-    WARN: Commit message does not include file/recipe name: recipes: convert INHIBIT_SYSROOT_STRIP to boolean. (COMMIT-MESSAGE-2)
-        patch
-    
-    WARN: Missing Signed-off-by by sender in commit message. (SIGNED-OFF-BY-2)
-        patch
-    
-    For details on the above errors/warnings visit: https://lists.yoctoproject.org/g/meta-ti/wiki/40887
+v3 incoming.  I dropped a manual change by accident.
 
 
+On 12/15/2026 1:12 PM, Ryan Eatmon via meta-ti wrote:
+> A recent change in bitbake [1] introduced support for boolean variables
+> and follow on patches started requiring the use of boolean True/False
+> for certain settings.
+> 
+> [1] https://git.openembedded.org/bitbake/commit/?id=c65a1a3eb2ca0096b16050872599028a2873a3b1
+> 
+> Signed-off-by: Ryan Eatmon <reatmon@ti.com>
+> ---
+> v2: Fix bug in script.
+> 
+>   .../recipes-ti/initramfs/ti-core-initramfs.bbappend         | 6 +++---
+>   meta-ti-bsp/recipes-bsp/cpsw9g-eth-fw/cpsw9g-eth-fw_git.bb  | 4 ++--
+>   meta-ti-bsp/recipes-bsp/ti-linux-fw/ti-linux-fw.inc         | 4 ++--
+>   .../recipes-bsp/zephyr-fw/zephyr-openamp-rsc-table-fw.bb    | 4 ++--
+>   .../powervr-umlibs/ti-img-rogue-umlibs_25.3.6908880.bb      | 4 ++--
+>   .../powervr-umlibs/ti-img-rogue-umlibs_26.1.6967606.bb      | 4 ++--
+>   .../powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb            | 4 ++--
+>   7 files changed, 15 insertions(+), 15 deletions(-)
+> 
+> diff --git a/meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend b/meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend
+> index 25fe775f..48264bd6 100644
+> --- a/meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend
+> +++ b/meta-ti-bsp/dynamic-recipes/meta-security/recipes-ti/initramfs/ti-core-initramfs.bbappend
+> @@ -2,15 +2,15 @@
+>   TI_CORE_INITRAMFS_EXTRA_INSTALL:append = "${@' initramfs-module-dmverity cryptsetup util-linux-mount' if d.getVar('DM_VERITY_IMAGE') else ''}"
+>   
+>   # Ensure dm-verity.env is updated also when rebuilding DM_VERITY_IMAGE
+> -do_image[nostamp] = "1"
+> -do_rootfs[nostamp] = "1"
+> +do_image[nostamp] = True
+> +do_rootfs[nostamp] = True
+>   
+>   IMAGE_FSTYPES = "${INITRAMFS_FSTYPES}"
+>   
+>   deploy_verity_hash() {
+>       # The .verity.env file is created by the DM_VERITY_IMAGE build (e.g., arago-base-image).
+>       # On the first pass, it won't exist yet because the initramfs is built before the rootfs
+> -    # (due to INITRAMFS_IMAGE dependency). The do_rootfs[nostamp] = "1" causes this task
+> +    # (due to INITRAMFS_IMAGE dependency). The do_rootfs[nostamp] = True causes this task
+>       # to re-run after the rootfs is built, at which point the file will exist.
+>       if [ -f ${STAGING_VERITY_DIR}/${DM_VERITY_IMAGE}.${DM_VERITY_IMAGE_TYPE}.verity.env ]; then
+>           install -D -m 0644 \
+> diff --git a/meta-ti-bsp/recipes-bsp/cpsw9g-eth-fw/cpsw9g-eth-fw_git.bb b/meta-ti-bsp/recipes-bsp/cpsw9g-eth-fw/cpsw9g-eth-fw_git.bb
+> index 272b850b..68b61f03 100755
+> --- a/meta-ti-bsp/recipes-bsp/cpsw9g-eth-fw/cpsw9g-eth-fw_git.bb
+> +++ b/meta-ti-bsp/recipes-bsp/cpsw9g-eth-fw/cpsw9g-eth-fw_git.bb
+> @@ -35,5 +35,5 @@ INHIBIT_PACKAGE_STRIP = "1"
+>   INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+>   INSANE_SKIP:${PN} += "arch"
+>   
+> -do_compile[noexec] = "1"
+> -do_configure[noexec] = "1"
+> +do_compile[noexec] = True
+> +do_configure[noexec] = True
+> diff --git a/meta-ti-bsp/recipes-bsp/ti-linux-fw/ti-linux-fw.inc b/meta-ti-bsp/recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+> index 474a5569..9d200dcb 100644
+> --- a/meta-ti-bsp/recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+> +++ b/meta-ti-bsp/recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+> @@ -52,5 +52,5 @@ INHIBIT_DEFAULT_DEPS = "1"
+>   INSANE_SKIP:${PN} += "arch"
+>   
+>   # Firmware in Linux Firmware has no configure nor build steps
+> -do_compile[noexec] = "1"
+> -do_configure[noexec] = "1"
+> +do_compile[noexec] = True
+> +do_configure[noexec] = True
+> diff --git a/meta-ti-bsp/recipes-bsp/zephyr-fw/zephyr-openamp-rsc-table-fw.bb b/meta-ti-bsp/recipes-bsp/zephyr-fw/zephyr-openamp-rsc-table-fw.bb
+> index c7287e1f..89ef1b2f 100644
+> --- a/meta-ti-bsp/recipes-bsp/zephyr-fw/zephyr-openamp-rsc-table-fw.bb
+> +++ b/meta-ti-bsp/recipes-bsp/zephyr-fw/zephyr-openamp-rsc-table-fw.bb
+> @@ -54,8 +54,8 @@ INHIBIT_DEFAULT_DEPS = "1"
+>   INSANE_SKIP:${PN} += "arch"
+>   
+>   # Zephyr-Firmware has no configure, compile, nor clean steps
+> -do_configure[noexec] = "1"
+> -do_compile[noexec] = "1"
+> +do_configure[noexec] = True
+> +do_compile[noexec] = True
+>   CLEANBROKEN = "1"
+>   
+>   inherit update-alternatives
+> diff --git a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_25.3.6908880.bb b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_25.3.6908880.bb
+> index f5f01633..afcefa20 100644
+> --- a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_25.3.6908880.bb
+> +++ b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_25.3.6908880.bb
+> @@ -49,8 +49,8 @@ def get_file_list(package_list_var, d):
+>   
+>   EXTRA_OEMAKE += 'BUILD=${PVR_BUILD} TARGET_PRODUCT=${TARGET_PRODUCT} WINDOW_SYSTEM=${PVR_WS}'
+>   
+> -do_configure[noexec] = "1"
+> -do_compile[noexec] = "1"
+> +do_configure[noexec] = True
+> +do_compile[noexec] = True
+>   do_install() {
+>       oe_runmake 'DESTDIR=${D}' install
+>       if ${@bb.utils.contains('PACKAGECONFIG', 'opengl', 'false', 'true', d)}; then
+> diff --git a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_26.1.6967606.bb b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_26.1.6967606.bb
+> index a3c3c08a..93fa0ffb 100644
+> --- a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_26.1.6967606.bb
+> +++ b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-img-rogue-umlibs_26.1.6967606.bb
+> @@ -49,8 +49,8 @@ def get_file_list(package_list_var, d):
+>   
+>   EXTRA_OEMAKE += 'BUILD=${PVR_BUILD} TARGET_PRODUCT=${TARGET_PRODUCT} WINDOW_SYSTEM=${PVR_WS}'
+>   
+> -do_configure[noexec] = "1"
+> -do_compile[noexec] = "1"
+> +do_configure[noexec] = True
+> +do_compile[noexec] = True
+>   do_install() {
+>       oe_runmake 'DESTDIR=${D}' install
+>       if ${@bb.utils.contains('PACKAGECONFIG', 'opengl', 'false', 'true', d)}; then
+> diff --git a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb
+> index cf17e10b..2ed14b0d 100644
+> --- a/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb
+> +++ b/meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb
+> @@ -44,8 +44,8 @@ RDEPENDS:${PN} += "libdrm ti-sgx-ddk-km"
+>   
+>   EXTRA_OEMAKE += "DESTDIR=${D} TARGET_PRODUCT=${TARGET_PRODUCT} ${PACKAGECONFIG_CONFARGS}"
+>   
+> -do_configure[noexec] = "1"
+> -do_compile[noexec] = "1"
+> +do_configure[noexec] = True
+> +do_compile[noexec] = True
+>   do_install() {
+>       oe_runmake install
+>   }
+> 
+> 
+> 
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#20634): https://lists.yoctoproject.org/g/meta-ti/message/20634
+> Mute This Topic: https://lists.yoctoproject.org/mt/122780100/6551054
+> Group Owner: meta-ti+owner@lists.yoctoproject.org
+> Unsubscribe: https://lists.yoctoproject.org/g/meta-ti/unsub [reatmon@ti.com]
+> -=-=-=-=-=-=-=-=-=-=-=-
+> 
 
-=========================================================
-  apply-yocto-patch: PASS
-=========================================================
-master
-=====================
-Summary:
-- Patch Series: [master][PATCH] recipes: convert INHIBIT_SYSROOT_STRIP to boolean
-- Submitter: From: Denys Dmytriyenko <denis@denix.org>
-From: "Denys Dmytriyenko (TI)" <denys@konsulko.com>
-- Date: Date: Tue, 15 Dec 2026 14:17:30 -0500
-- Num Patches: 1
-- Mailing List (public inbox) Commit SHA: 7e700927fcb2a3f9449e9a7f7745e4816098f3fa
-
-Applied to:
-- Repository: lcpd-prc-meta-ti
-- Base Branch: master-wip
-- Commit Author: Ryan Eatmon <reatmon@ti.com>
-- Commit Subject: classes,recipes: Adapt to new boolean variables
-- Commit SHA: 4ef85adcd6375a048b34c94b96e84843ba890575
-
-Patches
-----------------------------------------
-All patches applied
-
-
-
-=========================================================
-  check-yocto-repo: PASS
-=========================================================
-master
-=====================
-PASS
-
-
-
-=========================================================
-  yocto-check-layers: PASS
-=========================================================
-master - PASS
-=====================
-All checks passed
-
-
+-- 
+Ryan Eatmon                reatmon@ti.com
+-----------------------------------------
+Texas Instruments, Inc.  -  LCPD  -  MGTS
 
