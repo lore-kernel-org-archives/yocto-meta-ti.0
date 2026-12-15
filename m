@@ -1,45 +1,50 @@
 Received: from mailout4.zoneedit.com (mailout4.zoneedit.com [64.68.198.64])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3805.1797363475675430230
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3878.1797363575957212065
  for <meta-ti@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 11:37:56 -0800
+ Tue, 15 Dec 2026 11:39:36 -0800
 Authentication-Results: mx.groups.io;
  dkim=none (message not signed); spf=pass (domain: denix.org, ip: 64.68.198.64, mailfrom: denis@denix.org)
 Received: from localhost (localhost [127.0.0.1])
-	by mailout4.zoneedit.com (Postfix) with ESMTP id 8CE5940A47;
-	Tue, 15 Dec 2026 19:37:54 +0000 (UTC)
+	by mailout4.zoneedit.com (Postfix) with ESMTP id 4D3CC40A47;
+	Tue, 15 Dec 2026 19:39:35 +0000 (UTC)
 Received: from mailout4.zoneedit.com ([127.0.0.1])
 	by localhost (zmo14-pco.easydns.vpn [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 8fYxrI8LLJKl; Tue, 15 Dec 2026 19:37:54 +0000 (UTC)
+	with ESMTP id EozNtyC04LhB; Tue, 15 Dec 2026 19:39:35 +0000 (UTC)
 Received: from mail.denix.org (pool-100-15-87-159.washdc.fios.verizon.net [100.15.87.159])
 	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
 	(No client certificate requested)
-	by mailout4.zoneedit.com (Postfix) with ESMTPSA id 55B7A40761;
-	Tue, 15 Dec 2026 19:37:52 +0000 (UTC)
+	by mailout4.zoneedit.com (Postfix) with ESMTPSA id 163A840761;
+	Tue, 15 Dec 2026 19:39:33 +0000 (UTC)
 Received: from thorin.denix (thorin.denix [192.168.30.9])
-	by mail.denix.org (Postfix) with ESMTP id 7C5D61643FF;
-	Tue, 15 Dec 2026 14:37:51 -0500 (EST)
+	by mail.denix.org (Postfix) with ESMTP id BF77D1643FF;
+	Tue, 15 Dec 2026 14:39:32 -0500 (EST)
 From: Denys Dmytriyenko <denis@denix.org>
 To: meta-ti@lists.yoctoproject.org
 Cc: Ryan Eatmon <reatmon@ti.com>,
 	"Denys Dmytriyenko (TI)" <denys@konsulko.com>
-Subject: [master][PATCH] layer.conf, dynamic-recipes: update for meta-tpm name
-Date: Tue, 15 Dec 2026 14:37:50 -0500
-Message-Id: <20261215193750.1613124-1-denis@denix.org>
+Subject: [master][PATCH v2] layer.conf, dynamic-recipes: update for meta-tpm name
+Date: Tue, 15 Dec 2026 14:39:32 -0500
+Message-Id: <20261215193932.1613277-1-denis@denix.org>
 X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <meta-ti.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Tue, 15 Dec 2026 19:38:02 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20643
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-ti@lists.yoctoproject.org>; Tue, 15 Dec 2026 19:39:43 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-ti/message/20644
 Content-Type: text/plain; charset="utf-8"
 
 From: "Denys Dmytriyenko (TI)" <denys@konsulko.com>
 
 As meta-tpm layer of meta-security went ahead with a slightly
-different name from what we expected.
+different name from what we expected [1].
+
+[1] https://git.yoctoproject.org/meta-security/commit/?id=3D9b3065dd5e9c8=
+4b471f9c4c01379b1f38e466661
 
 Signed-off-by: Denys Dmytriyenko (TI) <denys@konsulko.com>
 ---
+v2 - add commit link
+
  meta-ti-bsp/conf/layer.conf                                     | 2 +-
  .../recipes-ti/initramfs/initramfs-module-luks-ftpm/luksftpm    | 0
  .../recipes-ti/initramfs/initramfs-module-luks-ftpm_1.0.bb      | 0
